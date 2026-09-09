@@ -56,7 +56,7 @@ export default function HomeScreen() {
 
   Alert.alert(
     'Atencion', // Título de la alerta
-  'El excel para realizar el inventario debera tener el siguiente formato:\n\n Columna A: lote\n Columna B: kilos\n Columna C: referencia\n Columna D: Item\n Columna E: Bodega\n Columna F: Zona\n Columna G: Pasillo\n\nLas demas columnas se ingresaran en el inventario', // Mensaje
+  'El excel para realizar el inventario debera tener el siguiente formato:\n\n Columna A: lote\n Columna B: kilos\n Columna C: referencia\n Columna D: Item\n Columna E: Bodega\n Columna F: Area\n Columna G: Pasillo\n\nLas demas columnas se ingresaran en el inventario', // Mensaje
     [
       {
         text: 'Cancelar',

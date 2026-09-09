@@ -60,7 +60,7 @@ const ahora = new Date();
 
     const folio = numListado && numListado.trim() !== '' ? numListado : 'General';
 
-    const nombreArchivo = `Listado_${folio}_${ns}_${timestamp}.xlsx`;
+    const nombreArchivo = `Listado_${ns}_${folio}_${timestamp}.xlsx`;
 
     console.log("Nombre:", nombreArchivo);
 
@@ -70,7 +70,7 @@ const ahora = new Date();
     if (permisos.granted) {
 
       const uriArchivoCreado =
-        await FileSystem.StorageAccessFramework.createFileAsync( //aqui abre la ruta de archivos
+        await FileSystem.StorageAccessFramework.createFileAsync( //aqui abre el buscador de archivos archivos
           permisos.directoryUri,
           nombreArchivo,
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -80,10 +80,18 @@ const ahora = new Date();
         encoding: FileSystem.EncodingType.Base64,
       });
 
+
       Alert.alert(
         'Éxito',
         'El archivo Excel se guardó correctamente en el dispositivo.'
       );
+
+
+//      await db.runAsync(';');
+
+
+      await db.runAsync('delete from listado;');
+
     } else {
       Alert.alert(
         'Cancelado',

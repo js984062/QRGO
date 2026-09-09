@@ -206,6 +206,7 @@ const eliminarRegistro = (id: number) => {
       ]
     );
   };
+
 //-----------------------
 const renderItem = ({ item }: { item: ItemListado }) => (
     <View style={styles.statsContainer}>
@@ -240,7 +241,6 @@ const renderItem = ({ item }: { item: ItemListado }) => (
       </View>
     </View>
   );
-
 //-----------------------
 
 
@@ -302,8 +302,8 @@ const confirmarYGuardar = () => {
         onPress={handleRegresarAExport}
     >
       <Text style={styles.statNumero}>{busqueda ?? 'USUARIO'} </Text>
-      <Text style={styles.statEtiqueta}>Area: {area ?? 'SELECCIONAR'}</Text>
-      <Text style={styles.statEtiqueta}>Zona: {zona ?? 'SELECCIONAR'} </Text>
+      <Text style={styles.statEtiqueta}>Bodega: {area ?? 'SELECCIONAR'}</Text>
+      <Text style={styles.statEtiqueta}>Area: {zona ?? 'SELECCIONAR'} </Text>
       <Text style={styles.statEtiqueta}>Pasillo:{pasillo ?? 'SELECCIONAR'} </Text>
     </Pressable>
 </View>
@@ -318,7 +318,7 @@ const confirmarYGuardar = () => {
         </View>
         <View style={styles.statBoxBOA}>
           <Text style={styles.statNumero}>{numZona}</Text>
-          <Text style={styles.statEtiqueta}>En zona</Text>
+          <Text style={styles.statEtiqueta}>En area</Text>
           <Text style={styles.statEtiqueta}>{zona}</Text>
         </View>
         <View style={styles.statBoxBOA}>
@@ -360,17 +360,21 @@ const confirmarYGuardar = () => {
             <View key={item.id} style={styles.statsContainer}>
               <View style={styles.statBoxBOE}>
                 <Text style={styles.statEtiquetaL}>
-                  Lote / Item: <Text style={styles.statValor}>{item.lote} - {item.item}</Text>
+                  Lote:<Text style={styles.statValor}>{item.lote}</Text>
+                </Text>
+                <Text style={styles.statEtiquetaL}>Item:<Text style={styles.statValor}>{item.item ?? 'N/A'}</Text>
                 </Text>
                 <Text style={styles.statEtiquetaL}>
                   Tipo: <Text style={styles.statValor}>{item.tipo ?? 'N/A'}</Text>
                 </Text>
+{/*                
                 <Text style={styles.statEtiquetaL}>
                   Transporte: <Text style={styles.statValor}>{item.transporte ?? 'N/A'}</Text>
                 </Text>
                 <Text style={styles.statEtiquetaL}>
                   Caja: <Text style={styles.statValor}>{item.caja ?? 'N/A'}</Text>
                 </Text>
+*/}          
                 <Text style={styles.statEtiquetaL}>
                   Papel: <Text style={styles.statValor}>{item.papel ?? 'N/A'}</Text>
                 </Text>
@@ -723,6 +727,6 @@ statBox: {
     color: '#888',
   },
 contenedorSecundario: {
-    padding: 10,
+    padding: 5,
   },
 });

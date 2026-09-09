@@ -118,13 +118,13 @@ const timerInactividad = setTimeout(() => {
         </Text>
       </View>
 
-      <Text style={styles.texto}>Escáner Bluetooth Activo</Text>
+      <Text style={styles.texto}>Escáner Activo</Text>
       
       {/* Muestra en pantalla el progreso de la lectura mientras el escáner escribe */}
       {cadenaQr.length > 0 ? (
         <Text style={styles.leyendoText}>Leyendo código: {cadenaQr}</Text>
       ) : (
-        <Text style={styles.subtexto}>Apunta y escanea el código del rollo...</Text>
+        <Text style={styles.subtexto}>Apunta y escanea el código del rollo</Text>
       )}
 
       {/* Captura las teclas del escáner */}

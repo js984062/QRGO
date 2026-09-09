@@ -32,10 +32,10 @@ export default function Tabagregar() {
 
   // Opciones de tipo 
   const opciones = [
-    { id: 'e1', titulo: 'Cliente', valor: 'Cliente' },
-    { id: 'e2', titulo: 'Bobina', valor: 'Bobina' },
-    { id: 'e3', titulo: 'Traspaso', valor: 'Traspaso' },
-    { id: 'e4', titulo: 'Almacen', valor: 'Almacen' },
+    { id: 'e1', titulo: 'Salida', valor: 'Salida' },
+    { id: 'e2', titulo: 'Reproceso', valor: 'Reproceso' },
+    { id: 'e3', titulo: 'Transferencia', valor: 'Transferencia' },
+    { id: 'e4', titulo: 'Entrada', valor: 'Entrada' },
   ];
 
   // Parámetros recibidos de la navegación
@@ -218,7 +218,7 @@ const abrirCamara = async () => {
           <Text style={styles.statValor}>{params.area ?? '-'}</Text>
         </View>
         <View style={styles.statBoxBOA}>
-          <Text style={styles.statEtiqueta}>En zona:</Text>
+          <Text style={styles.statEtiqueta}>En Area:</Text>
           <Text style={styles.statValor}>{params.zona ?? '-'}</Text>
         </View>
         <View style={styles.statBoxBOA}>
@@ -265,7 +265,7 @@ const abrirCamara = async () => {
 >
   <View style={styles.modalCamaraContainer}>
     <CameraView
-      style={StyleSheet.absoluteFillObject}
+      style={StyleSheet.absoluteFill}
       facing="back"
       barcodeScannerSettings={{
         barcodeTypes: ["qr"],
@@ -285,7 +285,7 @@ const abrirCamara = async () => {
       <TextInput
         ref={inputScannerRef}
         style={styles.inputScanner}
-        placeholder="Esperando escaneo..."
+        placeholder="Esperando escaneo"
         placeholderTextColor="#888"
         value={cadenaQR}
         autoFocus={true}
@@ -297,10 +297,10 @@ const abrirCamara = async () => {
       {/* CAMPOS DEL QR (SOLO LECTURA) */}
       <Text style={styles.subtituloSeccion}>Datos Escaneados (Solo Lectura)</Text>
       <View style={styles.grupoQR}>
-        <TextInput style={[styles.input, styles.inputBloqueado]} value={lote} editable={false} placeholder="Lote" placeholderTextColor="#aaa" />
+        <TextInput style={[styles.input, styles.inputBloqueado]} value={lote} editable={false}  placeholder="Lote" placeholderTextColor="#aaa" /> 
         <TextInput style={[styles.input, styles.inputBloqueado]} value={kilos} editable={false} placeholder="Kilos" placeholderTextColor="#aaa" />
         <TextInput style={[styles.input, styles.inputBloqueado]} value={referencia} editable={false} placeholder="Referencia" placeholderTextColor="#aaa" />
-        <TextInput style={[styles.input, styles.inputBloqueado]} value={item} editable={false} placeholder="Item" placeholderTextColor="#aaa" />
+        <TextInput style={[styles.input, styles.inputBloqueado]} value={item} editable={false} placeholder="Item" placeholderTextColor="#aaa" /> 
       </View>
 
       {/* CAMPOS DE ENTRADA MANUAL */}

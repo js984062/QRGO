@@ -15,7 +15,7 @@ import {
   View
 } from 'react-native';
 
-//var globales del query
+//var del query
 interface RegistroInventario {
   id: number;
 
@@ -288,8 +288,8 @@ const handlePresionar = () => {
         onPress={handleRegresarAExport}
     >
       <Text style={styles.statNumero}>{busqueda ?? 'USUARIO'} </Text>
-      <Text style={styles.statEtiqueta}>Area: {area ?? 'SELECCIONAR'}</Text>
-      <Text style={styles.statEtiqueta}>Zona: {zona ?? 'SELECCIONAR'} </Text>
+      <Text style={styles.statEtiqueta}>Bodega: {area ?? 'SELECCIONAR'}</Text>
+      <Text style={styles.statEtiqueta}>Area: {zona ?? 'SELECCIONAR'} </Text>
       <Text style={styles.statEtiqueta}>Pasillo:{pasillo ?? 'SELECCIONAR'} </Text>
       <Text style={styles.statEtiqueta}>nivel:{nivel ?? 'SELECCIONAR'} </Text>
     </Pressable>
@@ -305,7 +305,7 @@ const handlePresionar = () => {
         </View>
         <View style={styles.statBoxBOA}>
           <Text style={styles.statNumero}>{numZona}</Text>
-          <Text style={styles.statEtiqueta}>En zona:</Text>
+          <Text style={styles.statEtiqueta}>En area:</Text>
           <Text style={styles.statEtiqueta}>{zona}</Text>
         </View>
         <View style={styles.statBoxBOA}>

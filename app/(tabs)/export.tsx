@@ -10,6 +10,7 @@ interface FiltrosState {
   area: string;
   zona: string;
   pasillo: string;
+  estiba: string;
   nivel: string;
 }
 
@@ -17,16 +18,20 @@ export default function TabThreeScreen() {
 //----------------------botones para bodega / area--------------------------
     // valor = lo que debe decir el la columna
   const opcionesArea = [
-    { id: 'e1', titulo: 'B1', valor: 'bodega 1' },
-    { id: 'e2', titulo: 'B2', valor: 'bodega 2' },
-    { id: 'e3', titulo: 'B3', valor: 'bodega 3' },
-    { id: 'e4', titulo: 'B4', valor: 'bodega 4' },
-    { id: 'e5', titulo: 'M3', valor: 'maquina 3' },
-    { id: 'e6', titulo: 'C', valor: 'calidad' },
-    { id: 'e7', titulo: 'E', valor: 'embarque' },
-    { id: 'e8', titulo: 'T', valor: 'trafico' },
-    { id: 'e9', titulo: 'D', valor: 'cedis' },
-    { id: 'e10', titulo: 'M', valor: 'maquilas' },
+    { id: 'e1', titulo: 'B1', valor: 'B1' },
+    { id: 'e2', titulo: 'B2', valor: 'B2' },
+    { id: 'e3', titulo: 'B3', valor: 'B3' },
+    { id: 'e4', titulo: 'B4', valor: 'B4' },
+    { id: 'e5', titulo: 'M1Y2', valor: 'MAQ 1 Y 2' },
+    { id: 'e6', titulo: 'M1', valor: 'M1' },
+    { id: 'e7', titulo: 'M2', valor: 'M2' },
+    { id: 'e8', titulo: 'M3', valor: 'M3' },
+    { id: 'e9', titulo: 'M4', valor: 'M4' },
+    { id: 'e10', titulo: 'ACAB', valor: 'ACAB' },
+    { id: 'e11', titulo: 'CONV', valor: 'CONV' },
+    { id: 'e12', titulo: 'L24', valor: 'LOTE 24' },
+    { id: 'e13', titulo: 'CEDIS', valor: 'CEDIS' },
+    { id: 'e14', titulo: 'ADNA', valor: 'ADUANA' },
   ];
   //----------------------botones para bodega / area--------------------------
   //----------------------botones para zona--------------------------
@@ -35,40 +40,63 @@ export default function TabThreeScreen() {
     { id: 'z2', titulo: '2', valor: '2' },
     { id: 'z3', titulo: '3', valor: '3' },
     { id: 'z4', titulo: '4', valor: '4' },
-    { id: 'z5', titulo: 'Tri', valor: 'aduanas' },
-    { id: 'z6', titulo: 'C', valor: 'cuarentena' },
-    { id: 'z7', titulo: 'AC', valor: 'acabado' },
-    { id: 'z8', titulo: 'T', valor: 'transito' },
-    { id: 'z9', titulo: 'P', valor: 'pasillo' },
-    { id: 'z10', titulo: 'AD', valor: 'aduanas' },
+    { id: 'z5', titulo: 'PAS', valor: 'PASILLO' },
+    { id: 'z6', titulo: 'C', valor: 'CUARENTENA' },
+    { id: 'z7', titulo: 'ADNA', valor: 'ADUANA' },
+    { id: 'z8', titulo: 'F', valor: 'TRANSITORIO' },
+    { id: 'z9', titulo: 'N/A', valor: 'N/A' },
   ];
     //----------------------botones para zona--------------------------
   //----------------------botones para pasillo--------------------------
   const opcionesPasillo = [
-    { id: 'p1', titulo: '1', valor: 'pasillo 1' },
-    { id: 'p2', titulo: '2', valor: 'pasillo 2' },
-    { id: 'p3', titulo: '3', valor: 'pasillo 3' },
-    { id: 'p4', titulo: '4', valor: 'pasillo 4' },
-    { id: 'p5', titulo: '5', valor: 'pasillo 5' },
-    { id: 'p6', titulo: '6', valor: 'pasillo 6' },
-    { id: 'p7', titulo: '7', valor: 'pasillo 7' },
-    { id: 'p8', titulo: '8', valor: 'pasillo 8' },
-    { id: 'p9', titulo: '9', valor: 'pasillo 9' },
-    { id: 'p10', titulo: '10', valor: 'pasillo 10' },
-    { id: 'p11', titulo: '11', valor: 'pasillo 11' },
-    { id: 'p12', titulo: '12', valor: 'pasillo 12' },
-    { id: 'p13', titulo: '13', valor: 'pasillo 13' },
-    { id: 'p14', titulo: '14', valor: 'pasillo 14' },
-    { id: 'p15', titulo: '15', valor: 'pasillo 15' },
-    { id: 'p16', titulo: '16', valor: 'pasillo 16' },
-    { id: 'p17', titulo: '17', valor: 'pasillo 17' },
-    { id: 'p18', titulo: '18', valor: 'pasillo 18' },
-    { id: 'p19', titulo: '19', valor: 'pasillo 19' },
-    { id: 'p20', titulo: '20', valor: 'pasillo 20' },
-    { id: 'p21', titulo: '21', valor: 'pasillo 21' },
-    { id: 'p22', titulo: '22', valor: 'pasillo 22' },
+    { id: 'p1', titulo: '1', valor: '1' },
+    { id: 'p2', titulo: '2', valor: '2' },
+    { id: 'p3', titulo: '3', valor: '3' },
+    { id: 'p4', titulo: '4', valor: '4' },
+    { id: 'p5', titulo: '5', valor: '5' },
+    { id: 'p6', titulo: '6', valor: '6' },
+    { id: 'p7', titulo: '7', valor: '7' },
+    { id: 'p8', titulo: '8', valor: '8' },
+    { id: 'p9', titulo: '9', valor: '9' },
+    { id: 'p10', titulo: '10', valor: '10' },
+    { id: 'p11', titulo: '11', valor: '11' },
+    { id: 'p12', titulo: '12', valor: '12' },
+    { id: 'p13', titulo: '13', valor: '13' },
+    { id: 'p14', titulo: '14', valor: '14' },
+    { id: 'p15', titulo: '15', valor: '15' },
+    { id: 'p16', titulo: '16', valor: '16' },
+    { id: 'p17', titulo: '17', valor: '17' },
+    { id: 'p18', titulo: '18', valor: '18' },
+    { id: 'p19', titulo: '19', valor: '19' },
+    { id: 'p20', titulo: '20', valor: '20' },
+    { id: 'p21', titulo: '21', valor: '21' },
+    { id: 'p22', titulo: '22', valor: '22' },
+    { id: 'p23', titulo: '23', valor: '23' },
+    { id: 'p24', titulo: '24', valor: '24' },
+    { id: 'p25', titulo: '25', valor: '25' },
+    { id: 'p26', titulo: '26', valor: '26' },
+    { id: 'p27', titulo: '27', valor: '27' },
   ];
   //----------------------botones para pasillo--------------------------
+    //----------------------botones para estiba--------------------------
+  const opcionesEstiba = [
+    { id: 'y1', titulo: '1', valor: '1' },
+    { id: 'y2', titulo: '2', valor: '2' },
+    { id: 'y3', titulo: '3', valor: '3' },
+    { id: 'y4', titulo: '4', valor: '4' },
+    { id: 'y5', titulo: '5', valor: '5' },
+    { id: 'y6', titulo: '6', valor: '6' },
+    { id: 'y7', titulo: '7', valor: '7' },
+    { id: 'y8', titulo: '8', valor: '8' },
+    { id: 'y9', titulo: '9', valor: '9' },
+    { id: 'y10', titulo: '10', valor: '10' },
+    { id: 'y11', titulo: '11', valor: '11' },
+    { id: 'y12', titulo: '12', valor: '12' },
+    { id: 'y13', titulo: '13', valor: '13' },
+    { id: 'y14', titulo: '14', valor: '14' },
+    { id: 'y15', titulo: '15', valor: '15' },
+  ];
+    //----------------------botones para estiba--------------------------
     //----------------------botones para Nivel-------------------------
   const opcionesNivel = [
     { id: 'x1', titulo: 'L', valor: 'procesarCadenaQR' },
@@ -82,6 +110,7 @@ export default function TabThreeScreen() {
     area?: string;
     zona?: string;
     pasillo?: string;
+    estiba?: string;
     busqueda?: string;
     nivel?: string;
   }>();
@@ -92,9 +121,10 @@ export default function TabThreeScreen() {
 
   //es igual a lo que trae de la otra pantalla si no, la primera opcion
 const [filtros, setFiltros] = useState<FiltrosState>({
-    area: params.area ?? 'bodega 1', 
+    area: params.area ?? 'B1', 
     zona: params.zona ?? '1',
-    pasillo: params.pasillo ?? 'pasillo 1',
+    pasillo: params.pasillo ?? '1',
+    estiba: params.estiba ?? '1',
     nivel: params.nivel ?? 'procesarCadenaQR',
   });
 
@@ -114,6 +144,7 @@ const [filtros, setFiltros] = useState<FiltrosState>({
         area: filtros.area,
         zona: filtros.zona,
         pasillo: filtros.pasillo,
+        estiba: filtros.estiba,
         busqueda: texto,
         nivel: filtros.nivel,
       },
@@ -165,7 +196,7 @@ const [filtros, setFiltros] = useState<FiltrosState>({
       </ScrollView>
 
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Zona</ThemedText>
+        <ThemedText type="title">Area</ThemedText>
       </ThemedView>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollFila}>
@@ -202,6 +233,25 @@ const [filtros, setFiltros] = useState<FiltrosState>({
         ))}
       </ScrollView>
 
+            <ThemedView style={styles.titleContainer}>
+              <ThemedText type="title">Estiba</ThemedText>
+            </ThemedView>
+      
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollFila}>
+              {opcionesEstiba.map((item) => (
+                <TouchableOpacity
+                  key={item.id}
+                  style={[
+                    styles.cardBoton,
+                    filtros.nivel === item.valor && styles.botonActivo,
+                  ]}
+                  onPress={() => cambiarFiltro('estiba', item.valor)}
+                >
+                  <Text style={styles.textoBoton}>{item.titulo}</Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+
                   <ThemedView style={styles.titleContainer}>
               <ThemedText type="title">Comparación</ThemedText>
             </ThemedView>
@@ -220,11 +270,10 @@ const [filtros, setFiltros] = useState<FiltrosState>({
                 </TouchableOpacity>
               ))}
             </ScrollView>
-
-             <Text style={styles.textoLectura}>L: lote      B: bodega      Z: zona      P: pasillo</Text>
+             <Text style={styles.textoLectura}>L: lote      B: bodega      A: area      P: pasillo</Text>
 
             <View style={styles.accionesContainer}>
-      <TouchableOpacity 
+            <TouchableOpacity 
               style={styles.botonPrimario} 
               activeOpacity={0.8}
               onPress={handleSalir} //f

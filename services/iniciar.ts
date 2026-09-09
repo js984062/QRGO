@@ -3,14 +3,23 @@ import { SQLiteDatabase } from 'expo-sqlite';
 export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
   try {
     await db.execAsync(`
-      CREATE TABLE IF NOT EXISTS contador_listados (
+      CREATE TABLE IF NOT EXISTS contador (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        fecha_creacion TEXT
+        contador INTEGER
       );
     `);
 
-  await db.runAsync('DROP TABLE IF EXISTS listado;');
+    const inicio = await db.getFirstAsync<{
+      contador: number;
+    }>(
+      `SELECT * from contador ;`,
+    );
 
+    if (!inicio) { //si esta vacio inserta, solo la primera vez
+      await db.runAsync(
+        `INSERT INTO contador (contador) VALUES (1)`,
+      );
+    }
 
     await db.execAsync(`
       CREATE TABLE IF NOT EXISTS listado (
@@ -32,20 +41,16 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
       );
     `);
 
-    const fecha = new Date().toISOString();
 
-    const result = await db.runAsync(
-      `INSERT INTO contador_listados (fecha_creacion) VALUES (?)`,
-      [fecha]
-    ); //siempre que se inicia un listado se inserta un elemento
 
-    const numListado = result.lastInsertRowId; //num listado siempre sera un numero que aumente
+    const numListado = await db.getFirstAsync<{ contador: number }>(
+  `SELECT contador FROM contador LIMIT 1;`,
+);
 
-    console.log(`Nuevo listado iniciado con el numero #${numListado}`);
-    return numListado;
+    return numListado?.contador ?? 0;
 
   } catch (error) {
-    console.error("Error al iniciar las tablas del listado:", error);
+    console.error("Error al iniciar listado:", error);
     throw error;
   }
 };

@@ -37,7 +37,7 @@ export default function TabThreeScreen() {
     { id: 'z5', titulo: 'Tri', valor: 'aduanas' },
     { id: 'z6', titulo: 'C', valor: 'cuarentena' },
     { id: 'z7', titulo: 'AC', valor: 'acabado' },
-    { id: 'z8', titulo: 'T', valor: 'transito' },
+    { id: 'z8', titulo: 'T', valor: 'trafico' },
     { id: 'z9', titulo: 'P', valor: 'pasillo' },
     { id: 'z10', titulo: 'AD', valor: 'aduanas' },
   ];
@@ -158,7 +158,7 @@ const [filtros, setFiltros] = useState<FiltrosState>({
       </ScrollView>
 
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Zona</ThemedText>
+        <ThemedText type="title">Area</ThemedText>
       </ThemedView>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollFila}>
