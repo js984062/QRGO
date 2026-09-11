@@ -21,6 +21,8 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
       );
     }
 
+    await db.runAsync('DROP TABLE listado;');
+
     await db.execAsync(`
       CREATE TABLE IF NOT EXISTS listado (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,11 +39,10 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
         papel TEXT,
         destino TEXT,
         fecha TEXT,
-        usuario TEXT
+        usuario TEXT,
+        listado TEXT
       );
     `);
-
-
 
     const numListado = await db.getFirstAsync<{ contador: number }>(
   `SELECT contador FROM contador LIMIT 1;`,

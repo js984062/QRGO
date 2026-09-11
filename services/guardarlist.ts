@@ -29,7 +29,7 @@ export const exportarListadoAExcel = async (
   numListado?: string
 ) => {
   try {
-    const registros = await db.getAllAsync('SELECT lote, kilos, referencia, item, area, zona, pasillo,  tipo, transporte, caja, papel, destino, fecha, usuario FROM listado;');
+    const registros = await db.getAllAsync('SELECT listado, lote, kilos, referencia, item, area, zona, pasillo,  tipo, transporte, caja, papel, destino, fecha, usuario FROM listado;');
 
     if (!registros || registros.length === 0) {
       Alert.alert('Aviso', 'No hay datos en el listado para exportar.');
@@ -86,11 +86,9 @@ const ahora = new Date();
         'El archivo Excel se guardó correctamente en el dispositivo.'
       );
 
-
-//      await db.runAsync(';');
-
-
+//      await db.runAsync('DROP TABLE listado;');
       await db.runAsync('delete from listado;');
+      await db.runAsync('UPDATE contador SET contador = contador + 1;');
 
     } else {
       Alert.alert(

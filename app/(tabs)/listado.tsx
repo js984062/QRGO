@@ -57,6 +57,7 @@ export default function TabTwoScreen() {
     });
   };
 
+
   //trea de otra pantalla (agregar.tsx) esas variables
   const { area, zona, pasillo, busqueda } = useLocalSearchParams<{
     area?: string;
@@ -331,28 +332,8 @@ const confirmarYGuardar = () => {
 -----------------------------------------------------------------
 */}
 
-{/*
-      <View style={styles.statsContainer}>
-        <View style={styles.statBoxBOE}>
-          <Text style={styles.statEtiquetaL}>Tipo: </Text>
-          <Text style={styles.statEtiquetaL}>Transporte: </Text>
-          <Text style={styles.statEtiquetaL}>Caja: </Text>
-          <Text style={styles.statEtiquetaL}>papel: </Text>
-        </View>
-
-        <View style={styles.statBoxBOI}>
-   //        value = item.id para eliminar solo el seleccionado 
-              <Image
-      source={require('@/assets/images/delete.webp')} 
-      style={styles.imagendelete}
-    />
-        </View>
-      </View>
-
-      */}
 
  <View style={styles.contenedorSecundario}>
-        {/* Renderizado mediante .map() sin FlatList */}
         {registros.length === 0 ? (
           <Text style={styles.emptyText}>No hay elementos registrados aún.</Text>
         ) : (
@@ -362,25 +343,20 @@ const confirmarYGuardar = () => {
                 <Text style={styles.statEtiquetaL}>
                   Lote:<Text style={styles.statValor}>{item.lote}</Text>
                 </Text>
+                <Text style={styles.statEtiquetaL}>
+                  Kilos: <Text style={styles.statValor}>{item.kilos ?? 'N/A'}</Text>
+                </Text>
                 <Text style={styles.statEtiquetaL}>Item:<Text style={styles.statValor}>{item.item ?? 'N/A'}</Text>
                 </Text>
                 <Text style={styles.statEtiquetaL}>
-                  Tipo: <Text style={styles.statValor}>{item.tipo ?? 'N/A'}</Text>
-                </Text>
-{/*                
-                <Text style={styles.statEtiquetaL}>
-                  Transporte: <Text style={styles.statValor}>{item.transporte ?? 'N/A'}</Text>
-                </Text>
-                <Text style={styles.statEtiquetaL}>
-                  Caja: <Text style={styles.statValor}>{item.caja ?? 'N/A'}</Text>
-                </Text>
-*/}          
+                  Referencia: <Text style={styles.statValor}>{item.referencia ?? 'N/A'}</Text>
+                </Text>       
                 <Text style={styles.statEtiquetaL}>
                   Papel: <Text style={styles.statValor}>{item.papel ?? 'N/A'}</Text>
                 </Text>
               </View>
 
-              {/* Botón de eliminación con el ID correspondiente */}
+              {/* Botón de eliminar con el ID*/}
               <View style={styles.statBoxBOI}>
                 <TouchableOpacity 
                   activeOpacity={0.6}
@@ -396,51 +372,6 @@ const confirmarYGuardar = () => {
           ))
         )}
       </View>
-
-
-
-
-
-{/*
------------------------------------------------------------------
-
-
-<View style={styles.statsContainer}>
-{inventario.length > 0 ? (
-  
-  inventario.map((column) => (
-    <View key={column.id} style={styles.statsContainer}>
-      <View style={styles.statBoxG}>
-        <Text style={styles.statEtiqueta}>Lote: {column.lote}</Text>
-        <Text style={styles.statEtiqueta}>Kg: {column.kilos}</Text>
-        <Text style={styles.statEtiqueta}>Ref: {column.referencia}</Text>
-        <Text style={styles.statEtiqueta}>Item: {column.item}</Text>
-      </View>
-      <View
-  style={
-    column.estatus === 'verificado'
-      ? styles.statBoxV
-      : column.estatus === 'nuevo'
-      ? styles.statBoxR
-      : column.estatus === 'actualizado'
-      ? styles.statBoxA
-      : column.estatus === 'duplicado'
-      ? styles.statBoxN
-      : styles.statBoxBO //si ninguno agarra
-  }>
-        <Text style={styles.statNumero}>Estado</Text>
-        <Text style={styles.statEtiqueta}>{column.estatus}</Text>
-      </View>
-    </View>
-  ))
-) : (
-  <Text style={styles.textoVacio}>No hay rollos en ese lugar</Text>
-
-  
-)}
-    </View>   
-       
-*/}
         <View style={styles.statBoxV}>
           <Text style={styles.statNumero}>{registrados}</Text>
           <Text style={styles.statEtiqueta}>Registrados</Text>

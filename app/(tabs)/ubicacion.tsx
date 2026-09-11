@@ -37,7 +37,7 @@ export default function TabThreeScreen() {
     { id: 'z5', titulo: 'Tri', valor: 'aduanas' },
     { id: 'z6', titulo: 'C', valor: 'cuarentena' },
     { id: 'z7', titulo: 'AC', valor: 'acabado' },
-    { id: 'z8', titulo: 'T', valor: 'trafico' },
+    { id: 'z8', titulo: 'T', valor: 'transito' },
     { id: 'z9', titulo: 'P', valor: 'pasillo' },
     { id: 'z10', titulo: 'AD', valor: 'aduanas' },
   ];
@@ -68,7 +68,6 @@ export default function TabThreeScreen() {
     { id: 'p22', titulo: '22', valor: 'pasillo 22' },
   ];
   //----------------------botones para pasillo--------------------------
-
 
   //trae lo de listado.tsx 
   const params = useLocalSearchParams<{ 

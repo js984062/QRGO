@@ -23,12 +23,21 @@ interface FiltrosState {
   zona: string;
   pasillo: string;
   numListado: string;
+  tipoList: string;
 }
 
 export default function Tabagregar() {
   const router = useRouter();
   const db = useSQLiteContext();
   const inputScannerRef = useRef<TextInput>(null);
+
+
+  //opciones listado
+    const opcionesListado = [
+    { id: 'l1', titulo: 'Libre', valor: 'listadoLibre' },
+    { id: 'l2', titulo: 'Por item', valor: 'listItem' },
+    { id: 'l3', titulo: 'Item y Ref', valor: 'listItemR' },
+  ];
 
   // Opciones de tipo 
   const opciones = [
@@ -45,9 +54,13 @@ export default function Tabagregar() {
     pasillo?: string;
     busqueda?: string;
     numListado?: string;
+    tipoList?: string;
   }>();
 
   const numListadoActual = params.numListado ?? 'N/A';
+
+  const li = `Listado_${numListadoActual}`; 
+console.log(`listado = ${li}`);
 
   // valores de los Filtros y Opciones
   const [filtros, setFiltros] = useState<FiltrosState>({
@@ -55,6 +68,7 @@ export default function Tabagregar() {
     zona: params.zona ?? '1',
     pasillo: params.pasillo ?? 'pasillo 1',
     numListado: numListadoActual,
+    tipoList: params.tipoList ?? 'listItemR',
   });
 
   // 2. Estado para el Escáner (Captura rápida)
@@ -144,7 +158,54 @@ const abrirCamara = async () => {
   }
 
   try {
-    //si ya esta
+
+ 
+// ------------------ Tipo de listado -----------------------------------------------
+switch (filtros.zona) {
+  case 'listadoLibre':
+    break; //continua
+
+  case 'listItem': {
+    const primerRegistro = await db.getFirstAsync<{ item: string }>(
+      'SELECT item FROM listado ORDER BY id ASC LIMIT 1;'
+    );
+
+    // Si ya existe al menos un registro, validamos que los nuevos coincidan con el primero
+    if (primerRegistro) {
+      if (primerRegistro.item !== item) {
+        Alert.alert(
+          "Item no permitido",
+          `El item "${item}" no coincide con el item del listado ("${primerRegistro.item}").`
+        );
+        return;
+      }
+    }
+    break;
+  }
+
+  case 'listItemR': {
+    const primerRegistro = await db.getFirstAsync<{ item: string; referencia: string }>(
+      'SELECT item, referencia FROM listado ORDER BY id ASC LIMIT 1;'
+    );
+
+    if (primerRegistro) {
+      if (primerRegistro.item !== item || primerRegistro.referencia !== referencia) {
+        Alert.alert(
+          "Item y Referencia no permitidos",
+          `El item "${item}" o referencia "${referencia}" no coinciden con el listado asignado.`
+        );
+        return;
+      }
+    }
+    break;
+  }
+
+  default:
+    break; //queda libre
+}
+// ----------------------------------------------------------------------------------//------------------tipo de listado-----------------------------------------------
+
+    //si ya esta ese lote
     const resultado = await db.getFirstAsync<{ total: number }>(
       'SELECT COUNT(*) as total FROM listado WHERE lote = ?;',
       [lote]
@@ -160,8 +221,8 @@ const abrirCamara = async () => {
     const fecha = new Date().toISOString();
 
     await db.runAsync(
-      `INSERT INTO listado (lote, kilos, referencia, item, tipo, area, zona, pasillo, fecha, usuario, transporte, caja, papel, destino)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO listado (lote, kilos, referencia, item, tipo, area, zona, pasillo, fecha, usuario, transporte, caja, papel, destino, listado)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         lote,
         kilos,
@@ -177,6 +238,7 @@ const abrirCamara = async () => {
         caja,
         papel,
         destino,
+        li,
       ]
     );
 
@@ -196,6 +258,9 @@ const abrirCamara = async () => {
     Alert.alert("Error", "No se pudo registrar el elemento.");
   }
 };;
+
+const activo = kilos.includes('.');
+
 
   return (
     <ParallaxScrollView
@@ -227,7 +292,8 @@ const abrirCamara = async () => {
         </View>
       </View>
 
-      {/* Selector Horizontal de Categorías */}
+      <Text style={styles.subtituloSeccion}>Movimiento</Text>
+
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollFila}>
         {opciones.map((itemOpcion) => (
           <TouchableOpacity
@@ -237,6 +303,23 @@ const abrirCamara = async () => {
               filtros.area === itemOpcion.valor && styles.botonActivo,
             ]}
             onPress={() => cambiarFiltro('area', itemOpcion.valor)}
+          >
+            <Text style={styles.textoBoton}>{itemOpcion.titulo}</Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+
+            <Text style={styles.subtituloSeccion}>Tipo de listado</Text>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollFila}>
+        {opcionesListado.map((itemOpcion) => (
+          <TouchableOpacity
+            key={itemOpcion.id}
+            style={[
+              styles.cardBoton,
+              filtros.zona === itemOpcion.valor && styles.botonActivo,
+            ]}
+            onPress={() => cambiarFiltro('zona', itemOpcion.valor)}
           >
             <Text style={styles.textoBoton}>{itemOpcion.titulo}</Text>
           </TouchableOpacity>
@@ -298,7 +381,7 @@ const abrirCamara = async () => {
       <Text style={styles.subtituloSeccion}>Datos Escaneados (Solo Lectura)</Text>
       <View style={styles.grupoQR}>
         <TextInput style={[styles.input, styles.inputBloqueado]} value={lote} editable={false}  placeholder="Lote" placeholderTextColor="#aaa" /> 
-        <TextInput style={[styles.input, styles.inputBloqueado]} value={kilos} editable={false} placeholder="Kilos" placeholderTextColor="#aaa" />
+        <TextInput style={[styles.input, styles.inputBloqueado]} value={kilos} editable={!activo} placeholder="Kilos" placeholderTextColor="#aaa" />
         <TextInput style={[styles.input, styles.inputBloqueado]} value={referencia} editable={false} placeholder="Referencia" placeholderTextColor="#aaa" />
         <TextInput style={[styles.input, styles.inputBloqueado]} value={item} editable={false} placeholder="Item" placeholderTextColor="#aaa" /> 
       </View>
@@ -337,16 +420,23 @@ const abrirCamara = async () => {
         onChangeText={setDestino}
       />
 
-      {/* BOTÓN DE ACCIÓN */}
+
+
+      {/* insert */}
       <View style={styles.accionesContainer}>
         <TouchableOpacity 
-          style={styles.botonPrimario}
+        disabled={!activo} //true apaga, false activa
+          style={[
+    styles.botonPrimario, 
+    !activo && { opacity: 0.5 } //desactivado
+  ]}
           activeOpacity={0.8} 
           onPress={confirmarYGuardar}
         >
           <Text style={styles.textoBotonPrimario}>Ingresar elemento</Text>
         </TouchableOpacity>
       </View>
+
     </ParallaxScrollView>
   );
 }
