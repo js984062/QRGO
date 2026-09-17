@@ -47,7 +47,6 @@ export const exportarInventarioAExcel = async (
 
         const ns = await obtenerCodigoDispositivo();
 
-    // 2. Formatear la fecha y definir el nombre del archivo
 const ahora = new Date();
     const anio = ahora.getFullYear();
     const mes = String(ahora.getMonth() + 1).padStart(2, '0');
@@ -60,15 +59,14 @@ const ahora = new Date();
     const timestamp = `${anio}-${mes}-${dia}_${horas}-${minutos}-${segundos}`;
 
 
-    // Ejemplo de resultado: Listado_General_2026-09-01_09-18-05.xlsx
+    //Listado_General_2026-09-01_09-18-05.xlsx
     const nombreArchivo = `Inventario_rev_${timestamp}_${ns}.xlsx`;
 
-    // 3. Pedir permiso al usuario para elegir la carpeta (Descargas / Memoria Local)
     const permisos =
       await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
 
     if (permisos.granted) {
-      // 4. Crear el archivo en la carpeta elegida
+
       const uriArchivoCreado =
         await FileSystem.StorageAccessFramework.createFileAsync(
           permisos.directoryUri,
@@ -76,15 +74,21 @@ const ahora = new Date();
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         );
 
-      // 5. Escribir el contenido Base64 en el archivo creado
+
       await FileSystem.writeAsStringAsync(uriArchivoCreado, excelBase64, {
         encoding: FileSystem.EncodingType.Base64,
       });
+
+
+
 
       Alert.alert(
         'Éxito',
         'El archivo Excel se guardó correctamente en el dispositivo.'
       );
+
+      await db.runAsync('delete from inventario;');
+
     } else {
       Alert.alert(
         'Cancelado',

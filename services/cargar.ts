@@ -87,9 +87,9 @@ export const seleccionarYProcesarExcel = async (db: SQLiteDatabase) => {
     let filasInsertadas = 0;
     const fechaActual = new Date().toISOString();
 
-    await db.withTransactionAsync(async () => {
-      await db.runAsync('DELETE FROM inventario;');
-      
+
+
+    await db.withTransactionAsync(async () => {  
       let i = 1;
       while (i < aDatos.length) {
         const fila = aDatos[i];

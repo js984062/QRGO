@@ -233,24 +233,6 @@ const [filtros, setFiltros] = useState<FiltrosState>({
         ))}
       </ScrollView>
 
-            <ThemedView style={styles.titleContainer}>
-              <ThemedText type="title">Estiba</ThemedText>
-            </ThemedView>
-      
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollFila}>
-              {opcionesEstiba.map((item) => (
-                <TouchableOpacity
-                  key={item.id}
-                  style={[
-                    styles.cardBoton,
-                    filtros.nivel === item.valor && styles.botonActivo,
-                  ]}
-                  onPress={() => cambiarFiltro('estiba', item.valor)}
-                >
-                  <Text style={styles.textoBoton}>{item.titulo}</Text>
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
 
                   <ThemedView style={styles.titleContainer}>
               <ThemedText type="title">Comparación</ThemedText>

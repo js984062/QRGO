@@ -19,10 +19,10 @@ import {
 interface RegistroInventario {
   id: number;
 
-  lote: string;
-  kilos: string;
-  referencia: string;
-  item: string;
+  lote1: string;
+  kilos1: string;
+  referencia1: string;
+  item1: string;
 
   estatus: string;
 }
@@ -55,7 +55,7 @@ export default function TabTwoScreen() {
 
 const db = useSQLiteContext();//conexion
 
-//--------imprime todo lo registrado en la pantalla---------
+//--------imprime todo lo registrado en la pantalla para V o A---------
 const [inventario, setInventario] = useState<RegistroInventario[]>([]);
 useFocusEffect(
   useCallback(() => {
@@ -71,7 +71,7 @@ useFocusEffect(
         const resultado = await db.getAllAsync<RegistroInventario>( 
 //          "SELECT * FROM inventario WHERE estatus <> 'sin estatus' AND bodega = ? AND zona = ? AND pasillo = ?;",
 //          [area, zona, pasillo]
-         "SELECT * FROM inventario WHERE estatus <> 'sin estatus';"
+         "SELECT * FROM inventario WHERE estatus <> 'sin estatus' ORDER BY fecha ASC;"
         );
 
         if (estaActivo) {
@@ -89,7 +89,7 @@ useFocusEffect(
     };
   }, [db, area, zona, pasillo]) //se usan las variables
 );
-//------------------------imprime todo lo registrado en la pantalla--------------------------------
+//------------------------imprime todo lo registrado en la pantalla para v o a--------------------------------
 
 
 //------------query que imprime dependiendo dende esta------------
@@ -317,15 +317,49 @@ const handlePresionar = () => {
 {/*
 -----------------------------------------------------------------
 */}
+
+      <View style={styles.statsContainer}>
+        <View style={styles.statBoxV}>
+          <Text style={styles.statNumero}>{registrosVerificados}</Text>
+          <Text style={styles.statEtiqueta}>Verificados / Iguales</Text>
+        </View>
+        <View style={styles.statBoxA}>
+          <Text style={styles.statNumero}>{registrosActualizados}</Text>
+          <Text style={styles.statEtiqueta}>Actualizados</Text>
+        </View>
+        <View style={styles.statBoxR}>
+          <Text style={styles.statNumero}>{registrosNuevos}</Text>
+          <Text style={styles.statEtiqueta}>Nuevos</Text>
+        </View>
+      </View>
+        <View style={styles.statBoxN}>
+          <Text style={styles.statNumero}>{registrosDuplicados}</Text>
+          <Text style={styles.statEtiqueta}>Duplicados</Text>
+        </View>
+        
+      <View style={styles.accionesContainer}>
+<TouchableOpacity 
+        style={styles.botonPrimario}
+        activeOpacity={0.8} 
+        onPress={confirmarYGuardar}
+      >
+        <Text style={styles.textoBotonPrimario}>Guardar en Excel</Text>
+      </TouchableOpacity>
+      </View>
+
+{/*
+-----------------------------------------------------------------
+*/}
+
 <View style={styles.container}>
 {inventario.length > 0 ? (
   inventario.map((column) => (
     <View key={column.id} style={styles.statsContainer}>
       <View style={styles.statBoxG}>
-        <Text style={styles.statEtiqueta}>Lote: {column.lote  ?? 'Duplicado'}</Text>
-        <Text style={styles.statEtiqueta}>Kg: {column.kilos  ?? 'Duplicado'}</Text>
-        <Text style={styles.statEtiqueta}>Ref: {column.referencia ?? 'Duplicado'}</Text>
-        <Text style={styles.statEtiqueta}>Item: {column.item  ?? 'Duplicado'}</Text>
+        <Text style={styles.statEtiqueta}>Lote: {column.lote1  ?? 'Duplicado'}</Text>
+        <Text style={styles.statEtiqueta}>Kg: {column.kilos1 ?? 'Duplicado'}</Text>
+        <Text style={styles.statEtiqueta}>Ref: {column.referencia1 ?? 'Duplicado'}</Text>
+        <Text style={styles.statEtiqueta}>Item: {column.item1  ?? 'Duplicado'}</Text>
       </View>
       <View
   style={
@@ -346,37 +380,12 @@ const handlePresionar = () => {
     </View>
   ))
 ) : (
-  <Text style={styles.textoVacio}>No hay rollos en ese lugar</Text>
+  <Text style={styles.textoVacio}>No hay rollos verificados o actualizados</Text>
 )}
     </View>        
 
-      <View style={styles.statsContainer}>
-        <View style={styles.statBoxV}>
-          <Text style={styles.statNumero}>{registrosVerificados}</Text>
-          <Text style={styles.statEtiqueta}>Verificados / Iguales</Text>
-        </View>
-        <View style={styles.statBoxA}>
-          <Text style={styles.statNumero}>{registrosActualizados}</Text>
-          <Text style={styles.statEtiqueta}>Actualizados</Text>
-        </View>
-        <View style={styles.statBoxR}>
-          <Text style={styles.statNumero}>{registrosNuevos}</Text>
-          <Text style={styles.statEtiqueta}>Nuevos</Text>
-        </View>
-      </View>
-        <View style={styles.statBoxN}>
-          <Text style={styles.statNumero}>{registrosDuplicados}</Text>
-          <Text style={styles.statEtiqueta}>Duplicados</Text>
-        </View>
-      <View style={styles.accionesContainer}>
-<TouchableOpacity 
-        style={styles.botonPrimario}
-        activeOpacity={0.8} 
-        onPress={confirmarYGuardar}
-      >
-        <Text style={styles.textoBotonPrimario}>Guardar en Excel</Text>
-      </TouchableOpacity>
-      </View>
+
+
     </ParallaxScrollView>
   );
 }

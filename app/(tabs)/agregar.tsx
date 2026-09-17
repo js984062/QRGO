@@ -106,7 +106,7 @@ const alEscanearCodigo = ({ data }: { data: string }) => {
   setCadenaQR(data);
   const partes = data.split('|');
 
-  if (partes.length >= 4) {
+  if (partes.length >= 4) { 
     setLote(partes[0].trim());
     setKilos(partes[1].trim());
     setReferencia(partes[2].trim());

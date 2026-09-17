@@ -31,15 +31,28 @@ export default function HomeScreen() {
   //----------------------------------------------------------------------------
   const db = useSQLiteContext(); // Conexion
   const [cargando, setCargando] = useState(false);
+
+
   const handleGuardar = async () => {
     setCargando(true);
     try {
-      // Ejecutar la lectura e inserción a la BD
+//si hay algo en la tabla, solo lo envia, si esta vaecia, la llena
+    const omitir = await db.getFirstAsync<{ total: number }>(
+      'SELECT count(*) as total FROM inventario'
+    );
+    const lleno = omitir?.total || 0;
+    if (lleno > 0) {
+      router.push('/explore');
+    }else {
+
+      // insertar a la BD
       const resultado = await seleccionarYProcesarExcel(db);
 
       if (resultado && resultado.totalInsertados > 0) {
         router.push('/explore');
       }
+}
+
     } catch (error) {
       console.error('Error durante la carga:', error);
       Alert.alert('Error', 'No se pudieron procesar los datos.');
