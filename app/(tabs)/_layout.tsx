@@ -10,12 +10,24 @@ export default function RootLayout() {
         <Stack.Screen name="index1" options={{ headerShown: false }} />
         <Stack.Screen name="explore" options={{headerShown: false }} />
         <Stack.Screen name="export" options={{headerShown: false }} />
-
-        <Stack.Screen name="index2" options={{ headerShown: false }} />
-        <Stack.Screen name="listado" options={{ headerShown: false }} />
-        <Stack.Screen name="ubicacion" options={{ headerShown: false }} />
-        <Stack.Screen name="agregar" options={{ headerShown: false }} />
         <Stack.Screen name="scaner" options={{ headerShown: false }} />
+
+        <Stack.Screen name="index2_listado" options={{ headerShown: false }} />
+        <Stack.Screen name="listado" options={{ headerShown: false }} />
+        <Stack.Screen name="ubicacion_listado" options={{ headerShown: false }} />
+        <Stack.Screen name="agregar_listado" options={{ headerShown: false }} />
+
+        <Stack.Screen name="index3_empaque" options={{ headerShown: false }} />
+        <Stack.Screen name="empaque" options={{ headerShown: false }} />
+        <Stack.Screen name="ubicacion_empaque" options={{ headerShown: false }} />
+        <Stack.Screen name="agregar_empaque" options={{ headerShown: false }} />
+
+        <Stack.Screen name="index4_generarqr" options={{ headerShown: false }} />
+        <Stack.Screen name="agregar_generarqr4" options={{ headerShown: false }} />
+        <Stack.Screen name="agregar_generarqr5" options={{ headerShown: false }} />
+        <Stack.Screen name="agregar_qr" options={{ headerShown: false }} />
+
+
       </Stack>
     </SQLiteProvider>
   );

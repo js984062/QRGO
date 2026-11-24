@@ -24,29 +24,28 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
   }
 };
 
-export const exportarListadoAExcel = async (
+export const exportarInventarioAExcel = async (
   db: SQLiteDatabase,
-  numListado?: string
 ) => {
   try {
-    const registros = await db.getAllAsync('SELECT listado, lote, kilos, referencia, item, area, zona, pasillo,  tipo, transporte, caja, papel, destino, fecha, usuario FROM listado;');
+    const registros = await db.getAllAsync('SELECT lote, kilos, referencia, item, bodega, zona, pasillo,lote1, kilos1, referencia1, item1, bodega1, zona1, pasillo1, estatus, seccion, usuario, fecha FROM Inventario;');
 
     if (!registros || registros.length === 0) {
-      Alert.alert('Aviso', 'No hay datos en el listado para exportar.');
+      Alert.alert('Aviso', 'No hay datos en el invetario para exportar.');
       return;
     }
 
     // 1. Generar la hoja y el libro de Excel
     const hojaTrabajo = XLSX.utils.json_to_sheet(registros);
     const libroTrabajo = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(libroTrabajo, hojaTrabajo, 'Listado');
+    XLSX.utils.book_append_sheet(libroTrabajo, hojaTrabajo, 'Inventario');
 
     const excelBase64 = XLSX.write(libroTrabajo, {
       type: 'base64',
       bookType: 'xlsx',
     });
 
-    const ns = await obtenerCodigoDispositivo();
+        const ns = await obtenerCodigoDispositivo();
 
 const ahora = new Date();
     const anio = ahora.getFullYear();
@@ -56,29 +55,30 @@ const ahora = new Date();
     const minutos = String(ahora.getMinutes()).padStart(2, '0');
     const segundos = String(ahora.getSeconds()).padStart(2, '0');
 
+    // Formato de timestamp: 2026-09-01_09-18-05
     const timestamp = `${anio}-${mes}-${dia}_${horas}-${minutos}-${segundos}`;
 
-    const folio = numListado && numListado.trim() !== '' ? numListado : 'General';
 
-    const nombreArchivo = `Listado_${ns}_${folio}_${timestamp}.xlsx`;
-
-    console.log("Nombre:", nombreArchivo);
+    //Listado_General_2026-09-01_09-18-05.xlsx
+    const nombreArchivo = `Inventario_rev_${timestamp}_${ns}.xlsx`;
 
     const permisos =
       await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
 
     if (permisos.granted) {
-
       const uriArchivoCreado =
-        await FileSystem.StorageAccessFramework.createFileAsync( //aqui abre el buscador de archivos archivos
+        await FileSystem.StorageAccessFramework.createFileAsync(
           permisos.directoryUri,
           nombreArchivo,
           'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         );
 
+
       await FileSystem.writeAsStringAsync(uriArchivoCreado, excelBase64, {
         encoding: FileSystem.EncodingType.Base64,
       });
+
+
 
 
       Alert.alert(
@@ -86,14 +86,12 @@ const ahora = new Date();
         'El archivo Excel se guardó correctamente en el dispositivo.'
       );
 
-//      await db.runAsync('DROP TABLE listado;');
-      await db.runAsync('delete from listado;');
-      await db.runAsync('UPDATE contador SET contador = contador + 1;');
+      await db.runAsync('delete from inventario;');
 
     } else {
       Alert.alert(
         'Cancelado',
-        'No se otorgaron permisos para guardar el archivo.'
+        'No se guardo el archivo.'
       );
     }
   } catch (error) {

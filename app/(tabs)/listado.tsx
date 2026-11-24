@@ -1,7 +1,7 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { exportarListadoAExcel } from '@/services/guardarlist';
+import { exportarListadoAExcel } from '@/services/guardar_listado';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
@@ -40,13 +40,13 @@ export default function TabTwoScreen() {
 
   const [registros, setRegistros] = useState<ItemListado[]>([]);
 
-  const { numListado } = useLocalSearchParams<{ //lo trae de index2
+  const { numListado } = useLocalSearchParams<{ //lo trae de index2_listado
   numListado?: string;
   }>();
 
     const nuevo = () => { //boton
     router.push({
-      pathname: '/agregar', //botones para el listado
+      pathname: '/agregar_listado', //botones para el listado
         params: {
         area: area,
         zona: zona,
@@ -58,7 +58,7 @@ export default function TabTwoScreen() {
   };
 
 
-  //trea de otra pantalla (agregar.tsx) esas variables
+  //trea de otra pantalla (_listado.tsx) esas variables
   const { area, zona, pasillo, busqueda } = useLocalSearchParams<{
     area?: string;
     zona?: string;
@@ -70,7 +70,7 @@ export default function TabTwoScreen() {
   //cuando presiona para ir a ubicacion ya lleva esos datos
   const handleRegresarAExport = () => { //boton
     router.push({
-      pathname: '/ubicacion',
+      pathname: '/ubicacion_listado',
       params: {
         area: area,
         zona: zona,

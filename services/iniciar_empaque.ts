@@ -21,10 +21,10 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
       );
     }
 
-    await db.runAsync('DROP TABLE listado;');
+//    await db.runAsync('DROP TABLE IF EXISTS empaque;');
 
     await db.execAsync(`
-      CREATE TABLE IF NOT EXISTS listado (
+      CREATE TABLE IF NOT EXISTS empaque (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         lote TEXT,
         kilos TEXT,
@@ -40,7 +40,7 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
         destino TEXT,
         fecha TEXT,
         usuario TEXT,
-        listado TEXT
+        empaque TEXT
       );
     `);
 
@@ -51,7 +51,7 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
     return numListado?.contador ?? 0;
 
   } catch (error) {
-    console.error("Error al iniciar listado:", error);
+    console.error("Error al iniciar empaque:", error);
     throw error;
   }
 };

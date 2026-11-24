@@ -24,7 +24,19 @@ export default function IndexScreen() {
 
     const handlelistado = () => {
     router.push({
-      pathname: '/index2',
+      pathname: '/index2_listado',
+    });
+  };
+
+      const handleempaque = () => {
+    router.push({
+      pathname: '/index3_empaque',
+    });
+  };
+
+        const handleqr = () => {
+    router.push({
+      pathname: '/index4_generarqr',
     });
   };
 
@@ -105,6 +117,41 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
     </View>
 
 
+        <View style={styles.headerCard}>
+      <View style={styles.infoContainer}>
+        <Text style={styles.nombre}>EMPAQUE</Text>
+
+          <TouchableOpacity 
+            onPress={handleempaque} // cualquier nombre de la funcion
+            activeOpacity={0.7}
+          >
+            <Image
+              source={require('@/assets/images/empaque.webp')}
+              style={styles.reactLogoA}
+            />
+          </TouchableOpacity>
+        
+      </View>
+    </View>
+
+            <View style={styles.headerCard}>
+      <View style={styles.infoContainer}>
+        <Text style={styles.nombre}>GENERAR QR</Text>
+
+          <TouchableOpacity 
+            onPress={handleqr} // cualquier nombre de la funcion
+            activeOpacity={0.7}
+          >
+            <Image
+              source={require('@/assets/images/imagenescanera.png')}
+              style={styles.reactLogoB}
+            />
+          </TouchableOpacity>
+        
+      </View>
+    </View>
+
+
 
 
 
@@ -127,6 +174,13 @@ const styles = StyleSheet.create({
     width: 340,
     bottom: 0,
     top: 15,
+    left: 0,
+  },
+      reactLogoB: {
+    height: 210,
+    width: 230,
+    bottom: 0,
+    top: 5,
     left: 0,
   },
   stepContainer: {

@@ -1,7 +1,7 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { iniciarListado } from '@/services/iniciar';
+import { iniciarListado } from '@/services/iniciar_empaque';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import {
@@ -19,7 +19,7 @@ export default function HomeScreen2() {
   const db = useSQLiteContext(); // Conexion
   const router = useRouter();
   const abrirEnlace = () => {
-  Linking.openURL('http://10.11.26.10/coinsa/logistica/listados/index.php'); //subir los listados echos
+  Linking.openURL('http://10.11.26.10/coinsa/empaque/empaques/index.php'); //subir los listados echos
 };
 
 //----
@@ -32,11 +32,11 @@ const Listado = async () => {
 
       // envia a la pantalla 'listado' 
       router.push({
-        pathname: '/listado',
+        pathname: '/empaque',
         params: { numListado: String(numListado) },
       });
     } catch (error) {
-      Alert.alert("Error", "No se pudo iniciar el nuevo listado.");
+      Alert.alert("Error", "No se pudo iniciar el nuevo empaque.");
     }
   };
 
@@ -53,7 +53,7 @@ const Listado = async () => {
       }>
 
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Listado</ThemedText>
+        <ThemedText type="title">Empaque</ThemedText>
       </ThemedView>
 
 {/*
@@ -74,7 +74,7 @@ const Listado = async () => {
 
 <View style={styles.headerCard}>
       <View style={styles.infoContainer}>
-        <Text style={styles.nombre}>1.- Crear Listado</Text>
+        <Text style={styles.nombre}>1.- Crear Empaque</Text>
 
           <TouchableOpacity 
             onPress={Listado} // cualquier nombre de la funcion
