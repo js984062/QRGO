@@ -1,5 +1,7 @@
 import { SQLiteDatabase } from 'expo-sqlite';
 
+console.log(`iniciar empaque`)
+
 export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
   try {
     await db.execAsync(`

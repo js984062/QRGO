@@ -707,10 +707,10 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
+    backgroundColor: '#fff',
     padding: 12,
     borderRadius: 8,
     marginBottom: 8,
-    backgroundColor: '#fff',
     fontSize: 15,
   },
   inputBloqueado: {

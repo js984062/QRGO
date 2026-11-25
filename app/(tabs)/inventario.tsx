@@ -12,7 +12,8 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
-  View
+  View,
+  useColorScheme,
 } from 'react-native';
 
 //var del query
@@ -30,7 +31,7 @@ interface RegistroInventario {
 export default function TabTwoScreen() {
   const router = useRouter(); //cambiar de pantalla
 
-  //trea de otra pantalla (export.tsx) esas variables
+  //trea de otra pantalla (ubicacion_invemtario.tsx) esas variables
   const { area, zona, pasillo, busqueda, nivel, } = useLocalSearchParams<{
     area?: string;
     zona?: string;
@@ -42,7 +43,7 @@ export default function TabTwoScreen() {
   //cuando presiona para ir a export ya lleva esos datos
   const handleRegresarAExport = () => {
     router.push({
-      pathname: '/export',
+      pathname: '/ubicacion_inventario',
       params: {
         area: area,
         zona: zona,
@@ -141,7 +142,9 @@ useFocusEffect(
   );
 //------------query que imprime dependiendo dende esta------------
 
+const colorScheme = useColorScheme(); 
 
+  const backgroundColor = colorScheme === 'dark' ? '#151718|' : 'white';
 
 //-------------cuenta los que estan en cada estatus-------------------
 const [registrosVerificados,  setRegistrosVerificados] = useState<number>(0);
@@ -246,7 +249,7 @@ const confirmarYGuardar = () => {
 
 const handlePresionar = () => {
   router.push({
-    pathname: '/scaner', // Navega a la pantalla del escáner
+    pathname: '/agregar_inventario', // Navega a la pantalla del escáner
     params: { area, zona, pasillo, busqueda, nivel, },
   });
 };
@@ -351,7 +354,7 @@ const handlePresionar = () => {
 -----------------------------------------------------------------
 */}
 
-<View style={styles.container}>
+<View style={[styles.container, { backgroundColor }]}>
 {inventario.length > 0 ? (
   inventario.map((column) => (
     <View key={column.id} style={styles.statsContainer}>
@@ -399,7 +402,7 @@ const styles = StyleSheet.create({
   textoVacio: {
     textAlign: 'center',
     marginTop: 30,
-    color: '#888',
+    color: '#d61fbe',
     fontSize: 14,
   },
   stepContainer: {
@@ -416,7 +419,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#eeecec',
+    //    backgroundColor: light: '#1e0e96', dark: '#1e0e96', //fondo lista de rollo
     padding: 16,
   },
   headerCard: {

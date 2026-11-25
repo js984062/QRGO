@@ -1,9 +1,12 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { iniciarInventario } from '@/services/iniciar_inventario1';
 import * as Application from 'expo-application';
 import { useRouter } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
 import {
+  Alert,
   Image,
   Platform,
   StyleSheet,
@@ -13,13 +16,23 @@ import {
 } from 'react-native';
 
 export default function IndexScreen() {
+    const db = useSQLiteContext(); // Conexion
 
   const router = useRouter();
 
-  const handleinventario = () => {
-    router.push({
-      pathname: '/index1', 
-    });
+const handleinventario = async () => {
+    try {
+      // Ejecuta la creación de tablas e inserta en el contador
+      const numInventario = await iniciarInventario(db);
+
+      // envia a la pantalla 'Inventario' 
+      router.push({
+        pathname: '/index1_inventario',
+        params: { numInventario: String(numInventario) },
+      });
+    } catch (error) {
+      Alert.alert("Error", "No se pudo iniciar el nuevo Inventario.");
+    }
   };
 
     const handlelistado = () => {
@@ -62,7 +75,95 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
 };
     const ns = obtenerCodigoDispositivo();
   //-----------
-  
+    const borrarTablaInventario = () => {
+
+  Alert.alert(
+    'Atencion', // Título de la alerta
+  'Si presenta problemas para realizar el invenatrio pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
+    [
+      {
+        text: 'Cancelar',
+        style: 'cancel',
+      },
+      {
+        text: 'Continuar',
+        onPress: async () => {
+          try {
+            const borrar = await db.runAsync('DROP TABLE IF EXISTS inventario;');
+            if (borrar) {
+              await db.runAsync('DROP TABLE IF EXISTS inventario;');
+            } else {
+              Alert.alert('Error', 'No se puede borrar.');
+            }
+          } catch (error) {
+            console.error('Error al abrir la URL:', error);
+//          Alert.alert('Error', 'Ocurrió un problema al intentar abrir el sitio web.');
+          }
+        },
+      },
+    ]
+  );
+};
+  const borrarTablaListado = () => {
+
+  Alert.alert(
+    'Atencion', // Título de la alerta
+  'Si presenta problemas para realizar el invenatrio pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
+    [
+      {
+        text: 'Cancelar',
+        style: 'cancel',
+      },
+      {
+        text: 'Continuar',
+        onPress: async () => {
+          try {
+            const borrar = await db.runAsync('DROP TABLE IF EXISTS listado;');
+            if (borrar) {
+              await db.runAsync('DROP TABLE IF EXISTS listado;');
+            } else {
+              Alert.alert('Error', 'No se puede borrar.');
+            }
+          } catch (error) {
+            console.error('Error al abrir la URL:', error);
+//          Alert.alert('Error', 'Ocurrió un problema al intentar abrir el sitio web.');
+          }
+        },
+      },
+    ]
+  );
+};
+  const borrarTablaEmpaque = () => {
+
+  Alert.alert(
+    'Atencion', // Título de la alerta
+  'Si presenta problemas para realizar el invenatrio pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
+    [
+      {
+        text: 'Cancelar',
+        style: 'cancel',
+      },
+      {
+        text: 'Continuar',
+        onPress: async () => {
+          try {
+            const borrar = await db.runAsync('DROP TABLE IF EXISTS empaque;');
+            if (borrar) {
+              await db.runAsync('DROP TABLE IF EXISTS empaque;');
+            } else {
+              Alert.alert('Error', 'No se puede borrar.');
+            }
+          } catch (error) {
+            console.error('Error al abrir la URL:', error);
+//          Alert.alert('Error', 'Ocurrió un problema al intentar abrir el sitio web.');
+          }
+        },
+      },
+    ]
+  );
+};
+
+  //-----------
 
   return (
     <ParallaxScrollView
@@ -151,6 +252,37 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
       </View>
     </View>
 
+{/*-----------------------------------------------------------------------*/}
+  <View style={styles.headerC}>
+
+    <View style={styles.headerCardC}>
+        <TouchableOpacity onPress={borrarTablaInventario}>
+          <Image
+            source={require('@/assets/images/setting2.png')}
+            style={styles.reactLogoC}
+          />
+        </TouchableOpacity>
+    </View>
+
+    <View style={styles.headerCardC}>
+        <TouchableOpacity onPress={borrarTablaListado}>
+          <Image
+            source={require('@/assets/images/setting2.png')}
+            style={styles.reactLogoC}
+          />
+        </TouchableOpacity>
+    </View>
+
+    <View style={styles.headerCardC}>
+        <TouchableOpacity onPress={borrarTablaEmpaque}>
+          <Image
+            source={require('@/assets/images/setting2.png')}
+            style={styles.reactLogoC}
+          />
+        </TouchableOpacity>
+    </View>
+    
+</View>
 
 
 
@@ -182,6 +314,30 @@ const styles = StyleSheet.create({
     bottom: 0,
     top: 5,
     left: 0,
+  },
+        headerC: {
+    height: 70,
+    width: 70,
+    borderRadius: 10,
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+      headerCardC: {
+    height: 70,
+    width: 70,
+    backgroundColor: '#eeecec',
+    borderRadius: 10,
+    padding: 13,
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderWidth: 3,
+    borderColor: '#758cd6',
+  },
+  reactLogoC: {
+    height: 40,
+    width: 40,
+    alignItems: 'center',
   },
   stepContainer: {
     gap: 8,

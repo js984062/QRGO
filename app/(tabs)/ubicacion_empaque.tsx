@@ -91,7 +91,7 @@ const [filtros, setFiltros] = useState<FiltrosState>({
     }));
   };
 
-  //cuando se va a la pantalla explore le envia los valores de los bottones
+  //cuando se va a la pantalla inventario le envia los valores de los bottones
   const handleSalir = () => {
     router.push({
       pathname: '/empaque',
@@ -272,7 +272,8 @@ const styles = StyleSheet.create({
   },
     input: {
     height: 70,
-    borderColor: 'gray',
+    borderColor: '#ccc',
+    backgroundColor: '#fff',
     borderWidth: 1,
     marginBottom: 8,
     paddingHorizontal: 10,

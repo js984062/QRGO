@@ -105,7 +105,7 @@ export default function TabThreeScreen() {
   ];
     //----------------------botones para Nivel--------------------------
 
-  //trae lo de explore.tsx 
+  //trae lo de inventario.tsx 
   const params = useLocalSearchParams<{ 
     area?: string;
     zona?: string;
@@ -115,7 +115,7 @@ export default function TabThreeScreen() {
     nivel?: string;
   }>();
 
-  const [texto, setTexto] = useState(params.busqueda ?? ''); //trae lo de explore
+  const [texto, setTexto] = useState(params.busqueda ?? ''); //trae lo de inventario
 
   const router = useRouter(); //para cambiar de pantallas
 
@@ -136,10 +136,10 @@ const [filtros, setFiltros] = useState<FiltrosState>({
     }));
   };
 
-  //cuando se va a la pantalla explore le envia los valores de los bottones
+  //cuando se va a la pantalla inventario le envia los valores de los bottones
   const handleSalir = () => {
     router.push({
-      pathname: '/explore',
+      pathname: '/inventario',
       params: {
         area: filtros.area,
         zona: filtros.zona,
@@ -345,7 +345,8 @@ const styles = StyleSheet.create({
   },
     input: {
     height: 70,
-    borderColor: 'gray',
+    borderColor: '#ccc',
+    backgroundColor: '#fff',
     borderWidth: 1,
     marginBottom: 8,
     paddingHorizontal: 10,

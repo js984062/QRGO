@@ -1,7 +1,8 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { seleccionarYProcesarExcel } from '@/services/cargar';
+import { seleccionarYProcesarExcel } from '@/services/iniciar_inventario';
+import { iniciarInventario } from '@/services/iniciar_inventario1';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
@@ -17,56 +18,32 @@ import {
 } from 'react-native';
 
 export default function HomeScreen() {
+    const db1 = useSQLiteContext(); // Conexion
+
+  const Inventario = async () => {
+      try {
+        // Ejecuta la creación de tablas e inserta en el contador
+        const numInventario = await iniciarInventario(db1);
+  
+        // envia a la pantalla 'listado' 
+        router.push({
+          pathname: '/inventario',
+          params: { numInventario: String(numInventario) },
+        });
+      } catch (error) {
+        Alert.alert("Error", "No se pudo iniciar el nuevo Inventario.");
+      }
+    };
 
   //---
     const abrirEnlace = () => {
     Linking.openURL('http://10.11.26.10/coinsa/logistica/invsal/index.php'); //subir excel revisado
   };
 //----
-
-
-  //---
-
-  const router = useRouter();
-  //----------------------------------------------------------------------------
-  const db = useSQLiteContext(); // Conexion
-  const [cargando, setCargando] = useState(false);
-
-
-  const handleGuardar = async () => {
-    setCargando(true);
-    try {
-//si hay algo en la tabla, solo lo envia, si esta vaecia, la llena
-    const omitir = await db.getFirstAsync<{ total: number }>(
-      'SELECT count(*) as total FROM inventario'
-    );
-    const lleno = omitir?.total || 0;
-    if (lleno > 0) {
-      router.push('/explore');
-    }else {
-
-      // insertar a la BD
-      const resultado = await seleccionarYProcesarExcel(db);
-
-      if (resultado && resultado.totalInsertados > 0) {
-        router.push('/explore');
-      }
-}
-
-    } catch (error) {
-      console.error('Error durante la carga:', error);
-      Alert.alert('Error', 'No se pudieron procesar los datos.');
-    } finally {
-      setCargando(false);
-    }
-  };
-  //----------------------------------------------------------------------------
-
   //--------
   const abrirEnlaceConConfirmacion = () => {
   const url = 'http://10.11.26.10/coinsa/logistica/invent/index.php'; //ve los exceles que se van a revisar
-
-
+  
   Alert.alert(
     'Atencion', // Título de la alerta
   'El excel para realizar el inventario debera tener el siguiente formato:\n\n Columna A: lote\n Columna B: kilos\n Columna C: referencia\n Columna D: Item\n Columna E: Bodega\n Columna F: Area\n Columna G: Pasillo\n\nLas demas columnas se ingresaran en el inventario', // Mensaje
@@ -88,6 +65,75 @@ export default function HomeScreen() {
           } catch (error) {
             console.error('Error al abrir la URL:', error);
             Alert.alert('Error', 'Ocurrió un problema al intentar abrir el sitio web.');
+          }
+        },
+      },
+    ]
+  );
+};
+  //-------
+
+  //---
+
+  const router = useRouter();
+  //----------------------------------------------------------------------------
+  const db = useSQLiteContext(); // Conexion
+  const [cargando, setCargando] = useState(false);
+
+
+  const handleGuardar = async () => {
+    setCargando(true);
+    try {
+//si hay algo en la tabla, solo lo envia, si esta vaecia, la llena
+    const omitir = await db.getFirstAsync<{ total: number }>(
+      'SELECT count(*) as total FROM inventario'
+    );
+    const lleno = omitir?.total || 0;
+    if (lleno > 0) {
+      router.push('/inventario');
+    }else {
+
+      // insertar a la BD
+      const resultado = await seleccionarYProcesarExcel(db);
+
+      if (resultado && resultado.totalInsertados > 0) {
+        router.push('/inventario');
+      }
+}
+
+    } catch (error) {
+      console.error('Error durante la carga:', error);
+      Alert.alert('Error', 'No se pudieron procesar los datos.');
+    } finally {
+      setCargando(false);
+    }
+  };
+  //----------------------------------------------------------------------------
+
+  //--------
+  const borrarInventario = () => {
+
+  Alert.alert(
+    'Atencion', // Título de la alerta
+  'Si presenta problemas para realizar el invenatrio pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
+    [
+      {
+        text: 'Cancelar',
+        style: 'cancel',
+      },
+      {
+        text: 'Continuar',
+        onPress: async () => {
+          try {
+            const borrar = await db.runAsync('delete from inventario;');
+            if (borrar) {
+              await db.runAsync('delete from inventario;');
+            } else {
+              Alert.alert('Error', 'No se puede borrar.');
+            }
+          } catch (error) {
+            console.error('Error al abrir la URL:', error);
+//          Alert.alert('Error', 'Ocurrió un problema al intentar abrir el sitio web.');
           }
         },
       },
@@ -158,6 +204,8 @@ export default function HomeScreen() {
       </View>
     </View>
 
+    
+
 
 
 <View style={styles.headerCard}>
@@ -171,6 +219,15 @@ export default function HomeScreen() {
       />
     </TouchableOpacity>
   </View>
+</View>
+
+<View style={styles.headerCardC}>
+    <TouchableOpacity onPress={borrarInventario}>
+      <Image
+        source={require('@/assets/images/setting2.png')}
+        style={styles.reactLogoC}
+      />
+    </TouchableOpacity>
 </View>
 
 
@@ -207,8 +264,20 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     position: 'absolute', 
+  },  
+    headerCardC: {
+    height: 70,
+    width: 70,
+    backgroundColor: '#eeecec',
+    borderRadius: 10,
+    padding: 15,
+    alignItems: 'center',
   },
-
+  reactLogoC: {
+    height: 40,
+    width: 40,
+    alignItems: 'center',
+  },
   container: {
     flex: 1,
     backgroundColor: '#F5F5F7',

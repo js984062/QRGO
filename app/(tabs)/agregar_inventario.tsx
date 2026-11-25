@@ -86,9 +86,9 @@ const timerInactividad = setTimeout(() => {
       break;
   }
 
-      // Regresa a la pantalla 'explore'
+      // Regresa a la pantalla 'inventario'
       router.push({
-        pathname: '/explore',
+        pathname: '/inventario',
         params: { area, zona, pasillo, busqueda, nivel },
       });
     } catch (error) {

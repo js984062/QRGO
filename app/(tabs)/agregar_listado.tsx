@@ -259,7 +259,7 @@ switch (filtros.zona) {
   }
 };;
 
-const activo = kilos.includes('.');
+const activo = kilos.includes('.') || !(kilos.includes('.'));
 
 
   return (

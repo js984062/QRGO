@@ -7,10 +7,10 @@ export default function RootLayout() {
       <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} /> 
 
-        <Stack.Screen name="index1" options={{ headerShown: false }} />
-        <Stack.Screen name="explore" options={{headerShown: false }} />
-        <Stack.Screen name="export" options={{headerShown: false }} />
-        <Stack.Screen name="scaner" options={{ headerShown: false }} />
+        <Stack.Screen name="index1_inventario" options={{ headerShown: false }} />
+        <Stack.Screen name="inventario" options={{headerShown: false }} />
+        <Stack.Screen name="ubicacion_inventario" options={{headerShown: false }} />
+        <Stack.Screen name="agregar_inventario" options={{ headerShown: false }} />
 
         <Stack.Screen name="index2_listado" options={{ headerShown: false }} />
         <Stack.Screen name="listado" options={{ headerShown: false }} />
@@ -25,7 +25,6 @@ export default function RootLayout() {
         <Stack.Screen name="index4_generarqr" options={{ headerShown: false }} />
         <Stack.Screen name="agregar_generarqr4" options={{ headerShown: false }} />
         <Stack.Screen name="agregar_generarqr5" options={{ headerShown: false }} />
-        <Stack.Screen name="agregar_qr" options={{ headerShown: false }} />
 
 
       </Stack>
@@ -36,8 +35,6 @@ export default function RootLayout() {
 {/*
 inicio = de la aplicacion, para seleccionar inventario o listado
 
-index1 = inicio de inventario, selecciona cargar/descargar e iniciar inventario o descargar
-explore =
   
   
   */}
@@ -68,7 +65,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="inventario"
         options={{
           title: 'INVENTARIO',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
