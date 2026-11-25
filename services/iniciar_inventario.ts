@@ -1,66 +1,29 @@
-import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system/legacy';
 import { SQLiteDatabase } from 'expo-sqlite';
-import { Alert } from 'react-native';
-import * as XLSX from 'xlsx';
 
-console.log(`iniciar inventario`)
 
-export const seleccionarYProcesarExcel = async (db: SQLiteDatabase) => {
+export const iniciarInventario = async (db: SQLiteDatabase): Promise<number> => {
+        console.log(`iniciando inventario 1`)
   try {
-    const resultado = await DocumentPicker.getDocumentAsync({
-      type: [
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'application/vnd.ms-excel',
-      ],
-      copyToCacheDirectory: false, 
-    });
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS contador_inventario (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        contador_inventario INTEGER
+      );
+    `);
 
-    if (resultado.canceled || !resultado.assets) {
-      return null;
+    const inicio = await db.getFirstAsync<{
+      contador: number;
+    }>(
+      `SELECT * from contador_inventario ;`,
+    );
+
+    if (!inicio) { //si esta vacio inserta, solo la primera vez
+      await db.runAsync(
+        `INSERT INTO contador_inventario (contador_inventario) VALUES (1)`,
+      );
     }
-
-    const archivo = resultado.assets[0];
-    console.log('URI original del selector:', archivo.uri);
-
-    const archivoLocalUri = `${FileSystem.cacheDirectory}temp_excel_${Date.now()}.xlsx`;
-
-    await FileSystem.copyAsync({
-      from: archivo.uri,
-      to: archivoLocalUri,
-    });
-
-    console.log('URI copiada y segura:', archivoLocalUri);
-    const b64 = await FileSystem.readAsStringAsync(archivoLocalUri, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
-
-    if (!b64) {
-      throw new Error('El archivo leído está vacío o no se pudo procesar en Base64.');
-    }
-
-    const binaryString = atob(b64);
-    const len = binaryString.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) {
-      bytes[i] = binaryString.charCodeAt(i);
-    }
-
-    const workbook = XLSX.read(bytes, { type: 'array', cellDates: true });
-    const nombrePrimeraHoja = workbook.SheetNames[0];
-    const hoja = workbook.Sheets[nombrePrimeraHoja];
-
-    const aDatos: any[][] = XLSX.utils.sheet_to_json(hoja, { header: 1 });
-
-    if (!aDatos || aDatos.length === 0) {
-      Alert.alert('Aviso', 'El archivo Excel está vacío.');
-      return null;
-    }
-
-//    await db.runAsync('DROP TABLE inventario;');
 
     await db.execAsync(`
-      PRAGMA journal_mode = WAL;
       CREATE TABLE IF NOT EXISTS inventario (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         lote TEXT,
@@ -86,50 +49,14 @@ export const seleccionarYProcesarExcel = async (db: SQLiteDatabase) => {
       );
     `);
 
-    let filasInsertadas = 0;
-    const fechaActual = new Date().toISOString();
+    const numInventario = await db.getFirstAsync<{ contador: number }>(
+  `SELECT contador_inventario FROM contador_inventario LIMIT 1;`,
+);
+      console.log(`tabla de inventario creada`)
+    return numInventario?.contador ?? 0;
 
-
-
-    await db.withTransactionAsync(async () => {  
-      let i = 1;
-      while (i < aDatos.length) {
-        const fila = aDatos[i];
-        if (fila && fila.length > 0) {
-          const lote = String(fila[0] ?? '');
-          const kilos = String(fila[1] ?? '');
-          const referencia = String(fila[2] ?? '');
-          const item = String(fila[3] ?? '');
-          const bodega = String(fila[4] ?? '');
-          const zona = String(fila[5] ?? '');
-          const pasillo = String(fila[6] ?? '');
-          const usuario = String('No usuario');
-          const fecha = fechaActual;
-          const estatus = String('sin estatus'); 
-          const seccion = String('0'); 
-
-          await db.runAsync(
-            `INSERT INTO inventario 
-              (lote, kilos, referencia, item, bodega, zona, pasillo, usuario, fecha, estatus, seccion) 
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`,
-            [lote, kilos, referencia, item, bodega, zona, pasillo, usuario, fecha, estatus, seccion]
-          );
-          filasInsertadas++;
-        }
-        i++;
-      }
-    });
-
-    Alert.alert('Cargado', `Se cargaron ${filasInsertadas} Registros`);
-
-    return {
-      nombreArchivo: archivo.name,
-      totalInsertados: filasInsertadas,
-    };
-
-  } catch (error: any) {
-    console.error('Error detallado:', error);
-    Alert.alert('Error Excel', error.message || 'No se pudo leer el archivo.');
-    return null;
+  } catch (error) {
+    console.error("Error al iniciar inventario:", error);
+    throw error;
   }
 };

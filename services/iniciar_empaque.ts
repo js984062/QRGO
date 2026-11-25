@@ -1,25 +1,24 @@
 import { SQLiteDatabase } from 'expo-sqlite';
 
-console.log(`iniciar empaque`)
-
-export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
+export const iniciarEmpaque = async (db: SQLiteDatabase): Promise<number> => {
   try {
+    console.log(`iniciar empaque`)
     await db.execAsync(`
-      CREATE TABLE IF NOT EXISTS contador (
+      CREATE TABLE IF NOT EXISTS contador_empaque (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        contador INTEGER
+        contador_empaque INTEGER
       );
     `);
 
     const inicio = await db.getFirstAsync<{
       contador: number;
     }>(
-      `SELECT * from contador ;`,
+      `SELECT * from contador_empaque ;`,
     );
 
     if (!inicio) { //si esta vacio inserta, solo la primera vez
       await db.runAsync(
-        `INSERT INTO contador (contador) VALUES (1)`,
+        `INSERT INTO contador_empaque (contador_empaque) VALUES (1)`,
       );
     }
 
@@ -46,11 +45,11 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
       );
     `);
 
-    const numListado = await db.getFirstAsync<{ contador: number }>(
-  `SELECT contador FROM contador LIMIT 1;`,
+    const numEmpaque = await db.getFirstAsync<{ contador: number }>(
+  `SELECT contador_empaque FROM contador_empaque LIMIT 1;`,
 );
-
-    return numListado?.contador ?? 0;
+    console.log(`Empaque iniciado`)
+    return numEmpaque?.contador ?? 0;
 
   } catch (error) {
     console.error("Error al iniciar empaque:", error);

@@ -88,7 +88,8 @@ const ahora = new Date();
 
 //      await db.runAsync('DROP TABLE listado;');
       await db.runAsync('delete from listado;');
-      await db.runAsync('UPDATE contador SET contador = contador + 1;');
+      await db.runAsync('UPDATE contador_listado SET contador_listado = contador_listado + 1;');
+      console.log('se vacio la tabla');
 
     } else {
       Alert.alert(

@@ -1,8 +1,8 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { seleccionarYProcesarExcel } from '@/services/iniciar_inventario';
-import { iniciarInventario } from '@/services/iniciar_inventario1';
+import { seleccionarYProcesarExcel } from '@/services/cargar_inventario';
+import { iniciarInventario } from '@/services/iniciar_inventario';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';

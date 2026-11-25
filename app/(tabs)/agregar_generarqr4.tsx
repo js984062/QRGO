@@ -273,9 +273,9 @@ const guardarArchivoZpl = async (
 //genera y guarda
 //---------------------------
 const generarYGuardarTxt = async () => {
-  const cadQr = `${transporte.trim()}|${caja.trim()}|${papel.trim()}|${destino.trim()}`;
+  const cadQr = `${lote.trim()}|${kilos.trim()}|${referencia.trim()}|${item.trim()}`;
 
-  if (!transporte.trim() && !caja.trim() && !papel.trim() && !destino.trim()) {
+  if (!lote.trim() && !kilos.trim() && !referencia.trim() && !item.trim()) {
     Alert.alert("Aviso", "Ingresa al menos un dato antes de generar el archivo.");
     return;
   }
@@ -291,7 +291,7 @@ const generarYGuardarTxt = async () => {
   setPlantillaZpl(zpl);
   console.log(zpl);
 
-  const nombreBase = `${transporte}_${date}`;
+  const nombreBase = `${lote}_${date}`;
 
   try {
     if (Platform.OS === "android") {
@@ -584,32 +584,32 @@ const activo = kilos.includes('.');
         style={styles.input}
         placeholder="Lote"
         placeholderTextColor="#888"
-        value={transporte}
-        onChangeText={setTransporte}
+        value={lote}
+        onChangeText={setLote}
       />
 
       <TextInput
         style={styles.input}
         placeholder="Kilos"
         placeholderTextColor="#888"
-        value={caja}
-        onChangeText={setCaja}
+        value={kilos}
+        onChangeText={setKilos}
       />
 
       <TextInput
         style={styles.input}
-        placeholder="Item"
+        placeholder="Referencia"
         placeholderTextColor="#888"
-        value={papel}
-        onChangeText={setPapel}
+        value={referencia}
+        onChangeText={setReferencia}
       />
 
             <TextInput
         style={styles.input}
-        placeholder="Referencia"
+        placeholder="Item"
         placeholderTextColor="#888"
-        value={destino}
-        onChangeText={setDestino}
+        value={item}
+        onChangeText={setItem}
       />
 
 

@@ -22,7 +22,7 @@ interface FiltrosState {
   area: string;
   zona: string;
   pasillo: string;
-  numListado: string;
+  numEmpaque: string;
   tipoList: string;
 }
 
@@ -32,9 +32,9 @@ export default function Tabagregar() {
   const inputScannerRef = useRef<TextInput>(null);
 
 
-  //opciones listado
-    const opcionesListado = [
-    { id: 'l1', titulo: 'Libre', valor: 'listadoLibre' },
+  //opciones empaque
+    const opcionesEmpaque = [
+    { id: 'l1', titulo: 'Libre', valor: 'empaqueLibre' },
   ];
 
   // Opciones de tipo 
@@ -48,21 +48,21 @@ export default function Tabagregar() {
     zona?: string;
     pasillo?: string;
     busqueda?: string;
-    numListado?: string;
+    numEmpaque?: string;
     tipoList?: string;
   }>();
 
-  const numListadoActual = params.numListado ?? 'N/A';
+  const numEmpaqueActual = params.numEmpaque ?? 'N/A';
 
-  const li = `Empaque_${numListadoActual}`; 
-console.log(`Empaque = ${li}`);
+  const li = `Empaque_${numEmpaqueActual}`; 
+  console.log(`Empaque = ${li}`);
 
   // valores de los Filtros y Opciones
   const [filtros, setFiltros] = useState<FiltrosState>({
     area: params.area ?? 'bodega 1',
     zona: params.zona ?? '1',
     pasillo: params.pasillo ?? 'pasillo 1',
-    numListado: numListadoActual,
+    numEmpaque: numEmpaqueActual,
     tipoList: params.tipoList ?? 'listItemR',
   });
 
@@ -157,9 +157,9 @@ const abrirCamara = async () => {
  
 // ------------------ Tipo de empaque -----------------------------------------------
 switch (filtros.zona) {
-  case 'listadoLibre':
+  case 'EmpaqueLibre':
     break; //continua
-
+{/*
   case 'listItem': {
     const primerRegistro = await db.getFirstAsync<{ item: string }>(
       'SELECT item FROM empaque ORDER BY id ASC LIMIT 1;'
@@ -194,7 +194,7 @@ switch (filtros.zona) {
     }
     break;
   }
-
+*/}
   default:
     break; //queda libre
 }
@@ -220,9 +220,8 @@ switch (filtros.zona) {
     const horas = String(ahora.getHours()).padStart(2, '0');
     const minutos = String(ahora.getMinutes()).padStart(2, '0');
     const segundos = String(ahora.getSeconds()).padStart(2, '0');
-
+    //para guardar archivo, - en lugar de /
     const timestamp = `${dia}/${mes}/${anio}_${horas}:${minutos}:${segundos}`;
-
     const fecha = new Date().toISOString();
 
     await db.runAsync(
@@ -279,7 +278,7 @@ switch (filtros.zona) {
       }>
 
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Empaque #{numListadoActual}</ThemedText>
+        <ThemedText type="title">Empaque #{numEmpaqueActual}</ThemedText>
       </ThemedView>
 
       {/* Métricas / Información del contexto */}
@@ -320,7 +319,7 @@ switch (filtros.zona) {
             <Text style={styles.subtituloSeccion}>Tipo de Empaque</Text>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollFila}>
-        {opcionesListado.map((itemOpcion) => (
+        {opcionesEmpaque.map((itemOpcion) => (
           <TouchableOpacity
             key={itemOpcion.id}
             style={[

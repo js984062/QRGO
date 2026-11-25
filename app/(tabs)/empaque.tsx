@@ -1,7 +1,7 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { exportarListadoAExcel } from '@/services/guardar_empaque';
+import { exportarEmpaqueAExcel } from '@/services/guardar_empaque';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
@@ -16,7 +16,7 @@ import {
 } from 'react-native';
 
 //var globales del query
-interface ItemListado {
+interface ItemEmpaque {
   id: number;
   lote: string;
   kilos: string;
@@ -38,21 +38,21 @@ export default function TabTwoScreen() {
   const router = useRouter(); //cambiar de pantalla
   const db = useSQLiteContext();//conexion
 
-  const [registros, setRegistros] = useState<ItemListado[]>([]);
+  const [registros, setRegistros] = useState<ItemEmpaque[]>([]);
 
-  const { numListado } = useLocalSearchParams<{ //lo trae de index3_empaque
-  numListado?: string;
+  const { numEmpaque } = useLocalSearchParams<{ //lo trae de index3_empaque
+  numEmpaque?: string;
   }>();
 
     const nuevo = () => { //boton
     router.push({
-      pathname: '/agregar_empaque', //botones para el listado
+      pathname: '/agregar_empaque', //botones para el empaque
         params: {
         area: area,
         zona: zona,
         pasillo: pasillo,
         busqueda: busqueda,
-        numListado: numListado,
+        numEmpaque: numEmpaque,
       },
     });
   };
@@ -76,7 +76,7 @@ export default function TabTwoScreen() {
         zona: zona,
         pasillo: pasillo,
         busqueda: busqueda,
-        numListado: numListado
+        numEmpaque: numEmpaque
       },
     });
   };
@@ -160,12 +160,12 @@ useFocusEffect(
   );
 //-------------cuenta los que estan-------------------
 
-const obtenerListado = async () => {
+const obtenerEmpaque = async () => {
     try {
       // Si quieres filtrar por un folio específico:
-      // const res = await db.getAllAsync<ItemListado>('SELECT * FROM listado WHERE numListado = ? ORDER BY id DESC', [numListado]);
+      // const res = await db.getAllAsync<ItemEmpaque>('SELECT * FROM empaque WHERE numEmpaque = ? ORDER BY id DESC', [numEmpaque]);
       
-      const res = await db.getAllAsync<ItemListado>(
+      const res = await db.getAllAsync<ItemEmpaque>(
         'SELECT * FROM empaque ORDER BY id DESC'
       );
       setRegistros(res);
@@ -178,7 +178,7 @@ const obtenerListado = async () => {
   // Recargar la lista cada vez que la pantalla toma foco
   useFocusEffect(
     useCallback(() => {
-      obtenerListado();
+      obtenerEmpaque();
     }, [])
   );
 
@@ -197,7 +197,7 @@ const eliminarRegistro = (id: number) => {
               await db.runAsync('DELETE FROM empaque WHERE id = ?', [id]);
               Alert.alert("Éxito", "El elemento ha sido eliminado.");
               // Refrescar la lista de nuevo
-              obtenerListado();
+              obtenerEmpaque();
             } catch (error) {
               console.error("Error al eliminar el registro:", error);
               Alert.alert("Error", "No se pudo eliminar el elemento.");
@@ -209,7 +209,7 @@ const eliminarRegistro = (id: number) => {
   };
 
 //-----------------------
-const renderItem = ({ item }: { item: ItemListado }) => (
+const renderItem = ({ item }: { item: ItemEmpaque }) => (
     <View style={styles.statsContainer}>
       <View style={styles.statBoxBOE}>
         <Text style={styles.statEtiquetaL}>
@@ -257,7 +257,7 @@ const confirmarYGuardar = () => {
         {
           text: 'Aceptar',
           onPress: async () => {
-            await exportarListadoAExcel(db, numListado);
+            await exportarEmpaqueAExcel(db, numEmpaque);
             router.push('/');
           },
         },
@@ -279,7 +279,7 @@ const confirmarYGuardar = () => {
       }>
 
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Empaque #{numListado}</ThemedText>
+        <ThemedText type="title">Empaque #{numEmpaque}</ThemedText>
       </ThemedView>
 
     <View style={styles.statsContainer}>

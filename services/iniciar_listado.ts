@@ -1,27 +1,26 @@
 import { SQLiteDatabase } from 'expo-sqlite';
 
-  console.log(`iniciar listado`)
-
 export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
 
   
   try {
     await db.execAsync(`
-      CREATE TABLE IF NOT EXISTS contador (
+      CREATE TABLE IF NOT EXISTS contador_listado (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        contador INTEGER
+        contador_listado INTEGER
       );
     `);
+      console.log(`iniciar listado`)
 
     const inicio = await db.getFirstAsync<{
       contador: number;
     }>(
-      `SELECT * from contador ;`,
+      `SELECT * from contador_listado ;`,
     );
 
     if (!inicio) { //si esta vacio inserta, solo la primera vez
       await db.runAsync(
-        `INSERT INTO contador (contador) VALUES (1)`,
+        `INSERT INTO contador_listado (contador_listado) VALUES (1)`,
       );
     }
 
@@ -49,9 +48,9 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
     `);
 
     const numListado = await db.getFirstAsync<{ contador: number }>(
-  `SELECT contador FROM contador LIMIT 1;`,
+  `SELECT contador_listado FROM contador_listado LIMIT 1;`,
 );
-
+      console.log(`tabla listado creada`)
     return numListado?.contador ?? 0;
 
   } catch (error) {

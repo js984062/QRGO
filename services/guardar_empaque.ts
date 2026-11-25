@@ -24,9 +24,9 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
   }
 };
 
-export const exportarListadoAExcel = async (
+export const exportarEmpaqueAExcel = async (
   db: SQLiteDatabase,
-  numListado?: string
+  numEmpaque?: string
 ) => {
   try {
     const registros = await db.getAllAsync('SELECT empaque, lote, kilos, referencia, item, area, tipo, fecha, usuario FROM empaque;');
@@ -59,7 +59,7 @@ export const exportarListadoAExcel = async (
 
       const timestamp = `${dia}-${mes}-${anio}_${horas}:${minutos}:${segundos}`;
 
-    const folio = numListado && numListado.trim() !== '' ? numListado : 'General';
+    const folio = numEmpaque && numEmpaque.trim() !== '' ? numEmpaque : 'General';
 
     const nombreArchivo = `Empaque_${folio}_${ns}_${timestamp}.xlsx`;
 

@@ -1,7 +1,7 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { iniciarListado } from '@/services/iniciar_empaque';
+import { iniciarEmpaque } from '@/services/iniciar_empaque';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import {
@@ -19,21 +19,21 @@ export default function HomeScreen2() {
   const db = useSQLiteContext(); // Conexion
   const router = useRouter();
   const abrirEnlace = () => {
-  Linking.openURL('http://10.11.26.10/coinsa/empaque/empaques/index.php'); //subir los listados echos
+  Linking.openURL('http://10.11.26.10/coinsa/empaque/empaques/index.php'); //subir los empaques echos
 };
 
 //----
 
   
-const Listado = async () => {
+const Empaque = async () => {
     try {
       // Ejecuta la creación de tablas e inserta en el contador
-      const numListado = await iniciarListado(db);
+      const numEmpaque = await iniciarEmpaque(db);
 
-      // envia a la pantalla 'listado' 
+      // envia a la pantalla 'empaque' 
       router.push({
         pathname: '/empaque',
-        params: { numListado: String(numListado) },
+        params: { numEmpaque: String(numEmpaque) },
       });
     } catch (error) {
       Alert.alert("Error", "No se pudo iniciar el nuevo empaque.");
@@ -77,7 +77,7 @@ const Listado = async () => {
         <Text style={styles.nombre}>1.- Crear Empaque</Text>
 
           <TouchableOpacity 
-            onPress={Listado} // cualquier nombre de la funcion
+            onPress={Empaque} // cualquier nombre de la funcion
             activeOpacity={0.7}
           >
             <Image

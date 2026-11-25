@@ -62,16 +62,16 @@ export default function TabThreeScreen() {
   ];
   //----------------------botones para pasillo--------------------------
 
-  //trae lo de listado.tsx 
+  //trae lo de empaque.tsx 
   const params = useLocalSearchParams<{ 
     area?: string;
     zona?: string;
     pasillo?: string;
     busqueda?: string;
-    numListado?: string;
+    numEmpaque?: string;
   }>();
 
-  const [texto, setTexto] = useState(params.busqueda ?? ''); //trae lo de listado
+  const [texto, setTexto] = useState(params.busqueda ?? ''); //trae lo de empaque
   const router = useRouter(); //para cambiar de pantallas
 
   //es igual a lo que trae de la otra pantalla si no, la primera opcion
@@ -81,7 +81,7 @@ const [filtros, setFiltros] = useState<FiltrosState>({
     pasillo: params.pasillo ?? 'pasillo 1',
   });
 
-  const [listado, setListado] = useState(params.numListado);
+  const [empaque, setEmpaque] = useState(params.numEmpaque);
 
   //al seleccionar botones, que mantenga los que no se estan cambiando
   const cambiarFiltro = (categoria: keyof FiltrosState, valor: string) => {
@@ -100,7 +100,7 @@ const [filtros, setFiltros] = useState<FiltrosState>({
         zona: filtros.zona,
         pasillo: filtros.pasillo,
         busqueda: texto,
-        numListado: listado,
+        numEmpaque: empaque,
       },
     });
   };

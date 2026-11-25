@@ -278,7 +278,16 @@ export const procesarCadenaQR = async (
 
   const [lote, kilos, referencia, item] = scan;
   const { area, zona, pasillo, busqueda } = contexto;
-  const fecha = new Date().toISOString();
+
+    const ahora = new Date();
+    const anio = ahora.getFullYear();
+    const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+    const dia = String(ahora.getDate()).padStart(2, '0');
+    const horas = String(ahora.getHours()).padStart(2, '0');
+    const minutos = String(ahora.getMinutes()).padStart(2, '0');
+    const segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+    const fecha = `${dia}/${mes}/${anio}-${horas}:${minutos}:${segundos}`;
 
   try {
 

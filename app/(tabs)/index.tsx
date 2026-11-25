@@ -1,7 +1,9 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { iniciarInventario } from '@/services/iniciar_inventario1';
+import { iniciarEmpaque } from '@/services/iniciar_empaque';
+import { iniciarInventario } from '@/services/iniciar_inventario';
+import { iniciarListado } from '@/services/iniciar_listado';
 import * as Application from 'expo-application';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
@@ -41,10 +43,36 @@ const handleinventario = async () => {
     });
   };
 
+  const handlelistado2 = async () => {
+    try {
+      // Ejecuta la creación de tablas e inserta en el contador
+      const iniciarl = await iniciarListado(db);
+      // envia a la pantalla 'Inventario' 
+      router.push({
+        pathname: '/index2_listado',
+      });
+    } catch (error) {
+      Alert.alert("Error", "No se pudo iniciar el nuevo Inventario.");
+    }
+  };
+
       const handleempaque = () => {
     router.push({
       pathname: '/index3_empaque',
     });
+  };
+
+    const handleempaque2 = async () => {
+    try {
+      // Ejecuta la creación de tablas e inserta en el contador
+      const iniciare = await iniciarEmpaque(db);
+      // envia a la pantalla 'Inventario' 
+      router.push({
+        pathname: '/index3_empaque',
+      });
+    } catch (error) {
+      Alert.alert("Error", "No se pudo iniciar el nuevo Inventario.");
+    }
   };
 
         const handleqr = () => {
@@ -92,6 +120,7 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
             const borrar = await db.runAsync('DROP TABLE IF EXISTS inventario;');
             if (borrar) {
               await db.runAsync('DROP TABLE IF EXISTS inventario;');
+              console.log('tabla iventario borrada');
             } else {
               Alert.alert('Error', 'No se puede borrar.');
             }
@@ -108,7 +137,7 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
 
   Alert.alert(
     'Atencion', // Título de la alerta
-  'Si presenta problemas para realizar el invenatrio pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
+  'Si presenta problemas para realizar el Listado pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
     [
       {
         text: 'Cancelar',
@@ -121,6 +150,7 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
             const borrar = await db.runAsync('DROP TABLE IF EXISTS listado;');
             if (borrar) {
               await db.runAsync('DROP TABLE IF EXISTS listado;');
+              console.log('tabla listado borrada');
             } else {
               Alert.alert('Error', 'No se puede borrar.');
             }
@@ -137,7 +167,7 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
 
   Alert.alert(
     'Atencion', // Título de la alerta
-  'Si presenta problemas para realizar el invenatrio pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
+  'Si presenta problemas para realizar el Empaque pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
     [
       {
         text: 'Cancelar',
@@ -150,6 +180,7 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
             const borrar = await db.runAsync('DROP TABLE IF EXISTS empaque;');
             if (borrar) {
               await db.runAsync('DROP TABLE IF EXISTS empaque;');
+              console.log('tabla empaque borrada');
             } else {
               Alert.alert('Error', 'No se puede borrar.');
             }
@@ -205,7 +236,7 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
         <Text style={styles.nombre}>LISTADO</Text>
 
           <TouchableOpacity 
-            onPress={handlelistado} // cualquier nombre de la funcion
+            onPress={handlelistado2} // cualquier nombre de la funcion
             activeOpacity={0.7}
           >
             <Image
@@ -223,7 +254,7 @@ const obtenerCodigoDispositivo = async (): Promise<string> => {
         <Text style={styles.nombre}>EMPAQUE</Text>
 
           <TouchableOpacity 
-            onPress={handleempaque} // cualquier nombre de la funcion
+            onPress={handleempaque2} // cualquier nombre de la funcion
             activeOpacity={0.7}
           >
             <Image
