@@ -13,7 +13,7 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
       console.log(`iniciar listado`)
 
     const inicio = await db.getFirstAsync<{
-      contador: number;
+      contador_listado: number;
     }>(
       `SELECT * from contador_listado ;`,
     );
@@ -33,13 +33,13 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
         kilos TEXT,
         referencia TEXT,
         item TEXT,
+        papel TEXT,
         tipo TEXT,
         area TEXT,
         zona TEXT,
         pasillo TEXT,
         transporte TEXT,
         caja TEXT,
-        papel TEXT,
         destino TEXT,
         fecha TEXT,
         usuario TEXT,
@@ -47,11 +47,11 @@ export const iniciarListado = async (db: SQLiteDatabase): Promise<number> => {
       );
     `);
 
-    const numListado = await db.getFirstAsync<{ contador: number }>(
-  `SELECT contador_listado FROM contador_listado LIMIT 1;`,
+    const numListado = await db.getFirstAsync<{ contador_listado: number }>(
+  `SELECT contador_listado FROM contador_listado order by contador_listado desc LIMIT 1 ;`,
 );
-      console.log(`tabla listado creada`)
-    return numListado?.contador ?? 0;
+      console.log(`tabla listado creada`);
+    return numListado?.contador_listado ?? 0;
 
   } catch (error) {
     console.error("Error al iniciar listado:", error);

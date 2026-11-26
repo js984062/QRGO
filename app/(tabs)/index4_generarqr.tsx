@@ -1,11 +1,9 @@
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { iniciarListado } from '@/services/iniciar_empaque';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import {
-  Alert,
   Image,
   Linking,
   StyleSheet,
@@ -23,22 +21,6 @@ export default function HomeScreen3() {
 };
 
 //----
-
-  
-const Listado = async () => {
-    try {
-      // Ejecuta la creación de tablas e inserta en el contador
-      const numListado = await iniciarListado(db);
-
-      // envia a la pantalla 'listado' 
-      router.push({
-        pathname: '/empaque',
-        params: { numListado: String(numListado) },
-      });
-    } catch (error) {
-      Alert.alert("Error", "No se pudo iniciar el nuevo empaque.");
-    }
-  };
 
         const qr4 = () => {
     router.push({
@@ -82,8 +64,6 @@ const Listado = async () => {
   </View>
 */}
 
-
-
 <View style={styles.container}>
   <Text style={styles.nombre}>Codigo con 4 campos</Text>
   <TouchableOpacity
@@ -99,13 +79,11 @@ const Listado = async () => {
     <View style={styles.columnaTexto}>
       <Text style={styles.nombre}>Lote</Text>
       <Text style={styles.nombre}>Kilos</Text>
-      <Text style={styles.nombre}>Item</Text>
       <Text style={styles.nombre}>Referencia</Text>
+      <Text style={styles.nombre}>Item</Text>
     </View>
   </TouchableOpacity>
 </View>
-
-
 
 <View style={styles.container}>
   <Text style={styles.nombre}>Codigo con 5 campos</Text>
@@ -122,8 +100,8 @@ const Listado = async () => {
     <View style={styles.columnaTexto}>
       <Text style={styles.nombre}>Lote</Text>
       <Text style={styles.nombre}>Kilos</Text>
-      <Text style={styles.nombre}>Item</Text>
       <Text style={styles.nombre}>Referencia</Text>
+      <Text style={styles.nombre}>Item</Text>
       <Text style={styles.nombreN}>Nombre</Text>
     </View>
   </TouchableOpacity>

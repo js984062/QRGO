@@ -11,7 +11,7 @@ export const iniciarEmpaque = async (db: SQLiteDatabase): Promise<number> => {
     `);
 
     const inicio = await db.getFirstAsync<{
-      contador: number;
+      contador_empaque: number;
     }>(
       `SELECT * from contador_empaque ;`,
     );
@@ -31,13 +31,13 @@ export const iniciarEmpaque = async (db: SQLiteDatabase): Promise<number> => {
         kilos TEXT,
         referencia TEXT,
         item TEXT,
+        papel TEXT,
         tipo TEXT,
         area TEXT,
         zona TEXT,
         pasillo TEXT,
         transporte TEXT,
         caja TEXT,
-        papel TEXT,
         destino TEXT,
         fecha TEXT,
         usuario TEXT,
@@ -45,11 +45,12 @@ export const iniciarEmpaque = async (db: SQLiteDatabase): Promise<number> => {
       );
     `);
 
-    const numEmpaque = await db.getFirstAsync<{ contador: number }>(
+    const numEmpaque = await db.getFirstAsync<{ contador_empaque: number }>(
   `SELECT contador_empaque FROM contador_empaque LIMIT 1;`,
 );
-    console.log(`Empaque iniciado`)
-    return numEmpaque?.contador ?? 0;
+    console.log(`Empaque iniciado`);
+    console.log(`num de empaque ${numEmpaque}`);
+    return numEmpaque?.contador_empaque ?? 0;
 
   } catch (error) {
     console.error("Error al iniciar empaque:", error);

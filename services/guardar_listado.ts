@@ -29,7 +29,7 @@ export const exportarListadoAExcel = async (
   numListado?: string
 ) => {
   try {
-    const registros = await db.getAllAsync('SELECT listado, lote, kilos, referencia, item, area, zona, pasillo,  tipo, transporte, caja, papel, destino, fecha, usuario FROM listado;');
+    const registros = await db.getAllAsync('SELECT listado, lote, kilos, referencia, item, papel, area, zona, pasillo,  tipo, transporte, caja, destino, fecha, usuario FROM listado;');
 
     if (!registros || registros.length === 0) {
       Alert.alert('Aviso', 'No hay datos en el listado para exportar.');

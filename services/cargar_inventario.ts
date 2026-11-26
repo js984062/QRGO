@@ -35,7 +35,7 @@ export const seleccionarYProcesarExcel = async (db: SQLiteDatabase) => {
     });
 
     if (!b64) {
-      throw new Error('El archivo leído está vacío o no se pudo procesar en Base64.');
+      throw new Error('El archivo leído está vacío o no se pudo procesar.');
     }
 
     const binaryString = atob(b64);

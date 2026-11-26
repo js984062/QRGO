@@ -101,11 +101,15 @@ const alEscanearCodigo = ({ data }: { data: string }) => {
   setCadenaQR(data);
   const partes = data.split('|');
 
+  const numpartes = partes.length;
+  console.log(`partes = ${numpartes}`);
+
   if (partes.length >= 4) { 
     setLote(partes[0].trim());
     setKilos(partes[1].trim());
     setReferencia(partes[2].trim());
     setItem(partes[3].trim());
+    setPapel(partes[4]?.trim() ?? "");
     Alert.alert("Éxito", "Código QR leído correctamente.");
   } else {
     Alert.alert("Atención", "El código QR no cumple con el formato esperado (4 datos separados por '|').");
@@ -140,6 +144,7 @@ const abrirCamara = async () => {
       setKilos(partes[1].trim());
       setReferencia(partes[2].trim());
       setItem(partes[3].trim());
+      setPapel(partes[4].trim());
     }
   };
 
@@ -225,13 +230,14 @@ switch (filtros.zona) {
     const fecha = new Date().toISOString();
 
     await db.runAsync(
-      `INSERT INTO empaque (lote, kilos, referencia, item, tipo, area, zona, pasillo, fecha, usuario, transporte, caja, papel, destino, empaque)
+      `INSERT INTO empaque (lote, kilos, referencia, item, papel, tipo, area, zona, pasillo, fecha, usuario, transporte, caja, destino, empaque)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         lote,
         kilos,
         referencia,
         item,
+        papel ?? '',
         filtros.area, 
         params.area ?? '',
         params.zona ?? '',
@@ -240,7 +246,6 @@ switch (filtros.zona) {
         params.busqueda ?? '',
         transporte ?? '',
         caja ?? '',
-        papel ?? '',
         destino ?? '',
         li,
       ]
@@ -254,6 +259,7 @@ switch (filtros.zona) {
     setKilos('');
     setReferencia('');
     setItem('');
+    setPapel('');
 
     inputScannerRef.current?.focus();
 
@@ -391,6 +397,7 @@ switch (filtros.zona) {
         <TextInput style={[styles.input, styles.inputBloqueado]} value={kilos} editable={!activo} placeholder="Kilos" placeholderTextColor="#aaa" />
         <TextInput style={[styles.input, styles.inputBloqueado]} value={referencia} editable={false} placeholder="Referencia" placeholderTextColor="#aaa" />
         <TextInput style={[styles.input, styles.inputBloqueado]} value={item} editable={false} placeholder="Item" placeholderTextColor="#aaa" /> 
+        <TextInput style={[styles.input, styles.inputBloqueado]} value={papel} editable={true} placeholder="Papel (opcional)" placeholderTextColor="#aaa" /> 
       </View>
 
 {/*

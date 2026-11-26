@@ -40,6 +40,37 @@ const Empaque = async () => {
     }
   };
 
+  const borrarTablaContadorEmpaque = () => {
+
+  Alert.alert(
+    'Atencion', // Título de la alerta
+  'Si presenta problemas para realizar el Empaque pendiente, es necesario borrar los datos e iniciar de nuevo', // Mensaje
+    [
+      {
+        text: 'Cancelar',
+        style: 'cancel',
+      },
+      {
+        text: 'Continuar',
+        onPress: async () => {
+          try {
+            const borrar = await db.runAsync('DROP TABLE IF EXISTS contador_empaque;');
+            if (borrar) {
+              await db.runAsync('DROP TABLE IF EXISTS contador_empaque;');
+              console.log('tabla contador_empaque borrada');
+            } else {
+              Alert.alert('Error', 'No se puede borrar.');
+            }
+          } catch (error) {
+            console.error('Error al abrir la URL:', error);
+//          Alert.alert('Error', 'Ocurrió un problema al intentar abrir el sitio web.');
+          }
+        },
+      },
+    ]
+  );
+};
+
   //----------------------------------------------------------------------------
 
   return (
@@ -104,6 +135,16 @@ const Empaque = async () => {
   </View>
 </View>
 
+    <View style={styles.headerCardC}>
+        <TouchableOpacity onPress={borrarTablaContadorEmpaque}>
+          <Image
+            source={require('@/assets/images/setting2.png')}
+            style={styles.reactLogoC}
+          />
+        </TouchableOpacity>
+    </View>
+
+
       {/*
   <View style={styles.headerCard}>
     <View style={styles.infoContainer}>
@@ -165,6 +206,30 @@ const styles = StyleSheet.create({
     padding: 10,
     alignItems: 'center',
     marginBottom: 0,
+  },
+          headerC: {
+    height: 70,
+    width: 70,
+    borderRadius: 10,
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+      headerCardC: {
+    height: 70,
+    width: 70,
+    backgroundColor: '#eeecec',
+    borderRadius: 10,
+    padding: 13,
+    alignItems: 'center',
+    flexDirection: 'row',
+    borderWidth: 3,
+    borderColor: '#758cd6',
+  },
+  reactLogoC: {
+    height: 40,
+    width: 40,
+    alignItems: 'center',
   },
   avatar: {
     width: 90,

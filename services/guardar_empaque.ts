@@ -29,7 +29,7 @@ export const exportarEmpaqueAExcel = async (
   numEmpaque?: string
 ) => {
   try {
-    const registros = await db.getAllAsync('SELECT empaque, lote, kilos, referencia, item, area, tipo, fecha, usuario FROM empaque;');
+    const registros = await db.getAllAsync('SELECT empaque, lote, kilos, referencia, item, papel,  area, tipo, fecha, usuario FROM empaque;');
 
     if (!registros || registros.length === 0) {
       Alert.alert('Aviso', 'No hay datos en el empaque para exportar.');
@@ -89,7 +89,7 @@ export const exportarEmpaqueAExcel = async (
 
 //      await db.runAsync('DROP TABLE empaque;');
       await db.runAsync('delete from empaque;');
-      await db.runAsync('UPDATE contador SET contador = contador + 1;');
+      await db.runAsync('UPDATE contador_empaque SET contador_empaque = contador_empaque + 1;');
 
     } else {
       Alert.alert(

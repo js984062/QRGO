@@ -79,11 +79,12 @@ console.log(`listado = ${li}`);
   const [kilos, setKilos] = useState('');
   const [referencia, setReferencia] = useState('');
   const [item, setItem] = useState('');
+  const [nombrePapel, setNombrePapel] = useState(''); //papel en el qr (prioridad)
 
   // 4. Estados para los campos manuales
   const [transporte, setTransporte] = useState('');
   const [caja, setCaja] = useState('');
-  const [papel, setPapel] = useState('');
+  const [papel, setPapel] = useState(''); //papel campo manual
   const [destino, setDestino] = useState('');
 
   // Función para actualizar los botones de tipo/área
@@ -111,6 +112,7 @@ const alEscanearCodigo = ({ data }: { data: string }) => {
     setKilos(partes[1].trim());
     setReferencia(partes[2].trim());
     setItem(partes[3].trim());
+    setNombrePapel(partes[4]?.trim() ?? '');
     Alert.alert("Éxito", "Código QR leído correctamente.");
   } else {
     Alert.alert("Atención", "El código QR no cumple con el formato esperado (4 datos separados por '|').");
@@ -145,6 +147,7 @@ const abrirCamara = async () => {
       setKilos(partes[1].trim());
       setReferencia(partes[2].trim());
       setItem(partes[3].trim());
+      setNombrePapel(partes[4]?.trim() ?? '');
     }
   };
 
@@ -218,6 +221,9 @@ switch (filtros.zona) {
       return;
     }
 
+    console.log(`partes 4 ${nombrePapel}`); //tiene prioridad
+    console.log(`papel ${papel}`);
+
     const ahora = new Date();
     const anio = ahora.getFullYear();
     const mes = String(ahora.getMonth() + 1).padStart(2, '0');
@@ -228,7 +234,33 @@ switch (filtros.zona) {
 
     const fecha = `${dia}/${mes}/${anio}-${horas}:${minutos}:${segundos}`;
 
-    await db.runAsync(
+    if(nombrePapel?.trim()){ //si el nombrePapel tiene algo
+
+          await db.runAsync(
+      `INSERT INTO listado (lote, kilos, referencia, item, tipo, area, zona, pasillo, fecha, usuario, transporte, caja, papel, destino, listado)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        lote,
+        kilos,
+        referencia,
+        item,
+        filtros.area, 
+        params.area ?? '',
+        params.zona ?? '',
+        params.pasillo ?? '',
+        fecha,
+        params.busqueda ?? '',
+        transporte,
+        caja,
+        nombrePapel,
+        destino,
+        li,
+      ]
+    );
+
+    } else {
+
+          await db.runAsync(
       `INSERT INTO listado (lote, kilos, referencia, item, tipo, area, zona, pasillo, fecha, usuario, transporte, caja, papel, destino, listado)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
@@ -250,6 +282,11 @@ switch (filtros.zona) {
       ]
     );
 
+      
+    }
+
+
+
     Alert.alert("Éxito", "Elemento ingresado al listado correctamente.");
 
     // 5. Limpiar solo los campos específicos para un nuevo escaneo
@@ -258,6 +295,7 @@ switch (filtros.zona) {
     setKilos('');
     setReferencia('');
     setItem('');
+    setNombrePapel('');
 
     inputScannerRef.current?.focus();
 
@@ -391,7 +429,8 @@ const activo = kilos.includes('.') || !(kilos.includes('.'));
         <TextInput style={[styles.input, styles.inputBloqueado]} value={lote} editable={false}  placeholder="Lote" placeholderTextColor="#aaa" /> 
         <TextInput style={[styles.input, styles.inputBloqueado]} value={kilos} editable={!activo} placeholder="Kilos" placeholderTextColor="#aaa" />
         <TextInput style={[styles.input, styles.inputBloqueado]} value={referencia} editable={false} placeholder="Referencia" placeholderTextColor="#aaa" />
-        <TextInput style={[styles.input, styles.inputBloqueado]} value={item} editable={false} placeholder="Item" placeholderTextColor="#aaa" /> 
+        <TextInput style={[styles.input, styles.inputBloqueado]} value={item} editable={false} placeholder="Item" placeholderTextColor="#aaa" />
+        <TextInput style={[styles.input, styles.inputBloqueado]} value={nombrePapel} editable={false} placeholder="nombre del papel (opcional)" placeholderTextColor="#aaa" />
       </View>
 
       {/* CAMPOS DE ENTRADA MANUAL */}
@@ -411,7 +450,7 @@ const activo = kilos.includes('.') || !(kilos.includes('.'));
         value={caja}
         onChangeText={setCaja}
       />
-
+{/*}
       <TextInput
         style={styles.input}
         placeholder="Papel"
@@ -419,6 +458,19 @@ const activo = kilos.includes('.') || !(kilos.includes('.'));
         value={papel}
         onChangeText={setPapel}
       />
+*/}
+        {!nombrePapel?.trim() ? ( 
+          <TextInput
+        style={styles.input}
+        placeholder="Papel"
+        placeholderTextColor="#888"
+        value={papel}
+        onChangeText={setPapel}
+      />
+        ) : (
+          <TextInput style={[styles.input, styles.inputBloqueado]} value={nombrePapel} editable={false} placeholder="nombre del papel (opcional)" placeholderTextColor="#aaa" />
+        )}
+
 
             <TextInput
         style={styles.input}

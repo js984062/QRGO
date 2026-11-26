@@ -224,6 +224,9 @@ const renderItem = ({ item }: { item: ItemEmpaque }) => (
         <Text style={styles.statEtiquetaL}>
           Referencia: <Text style={styles.statValor}>{item.referencia ?? 'N/A'}</Text>
         </Text>
+        <Text style={styles.statEtiquetaL}>
+          Papel: <Text style={styles.statValor}>{item.papel ?? 'N/A'}</Text>
+        </Text>
 {/*
         <Text style={styles.statEtiquetaL}>
           Papel: <Text style={styles.statValor}>{item.papel ?? 'N/A'}</Text>
@@ -356,7 +359,16 @@ const confirmarYGuardar = () => {
                 </Text>
                 <Text style={styles.statEtiquetaL}>
                   Referencia: <Text style={styles.statValor}>{item.referencia ?? 'N/A'}</Text>
-                </Text>  
+                </Text> 
+              
+                 {!item.papel?.trim() ? ( 
+                <Text style={styles.emptyText}></Text> //si papel esta vacio
+                ) : (
+                <Text style={styles.statEtiquetaL}>
+                Papel: <Text style={styles.statValor}>{item.papel.trim()}</Text> 
+                </Text>
+                )}
+            
 {/*
                 <Text style={stylhes.statEtiquetaL}>
                   Papel: <Text style={styles.statValor}>{item.papel ?? 'N/A'}</Text>
